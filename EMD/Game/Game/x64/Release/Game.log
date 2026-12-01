@@ -1,0 +1,14 @@
+﻿  Player.cpp
+C:\Users\1264002\Desktop\EMD\Game\Player.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/Player.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\EMD\Game\GM1.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/Player.cpp' をコンパイルしています)
+  
+  コード生成しています。
+  2 of 9090 functions (<0.1%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    66 functions had inline decision re-evaluated but remain unchanged
+  コード生成が終了しました。
+  Game.vcxproj -> C:\Users\1264002\Desktop\EMD\Game\x64\Release\Game.exe

@@ -1,0 +1,13 @@
+# Visual Studio cache
+.vs/
+
+# Build intermediate files
+*.obj
+*.idb
+*.ipch
+*.tlog
+*.pch
+*.ilk
+
+# Debug symbols
+*.pdb

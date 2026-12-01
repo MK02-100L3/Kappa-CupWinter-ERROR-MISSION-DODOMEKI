@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="system">
+      <UniqueIdentifier>{22dd8095-74f9-46df-81a1-36675a040b1f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="stdafx.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="system\system.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="Game.cpp" />
+    <ClCompile Include="ColliderGM.cpp" />
+    <ClCompile Include="GM1.cpp" />
+    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerCamera.cpp" />
+    <ClCompile Include="PlayerBullet.cpp" />
+    <ClCompile Include="Cube.cpp" />
+    <ClCompile Include="WhiteCell.cpp" />
+    <ClCompile Include="HelT.cpp" />
+    <ClCompile Include="Sight.cpp" />
+    <ClCompile Include="GameOver.cpp" />
+    <ClCompile Include="EnemyBullet.cpp" />
+    <ClCompile Include="result.cpp" />
+    <ClCompile Include="Title.cpp" />
+    <ClCompile Include="Explanation.cpp" />
+    <ClCompile Include="Stage.cpp" />
+    <ClCompile Include="GM2.cpp" />
+    <ClCompile Include="TutorialUI.cpp" />
+    <ClCompile Include="Target.cpp" />
+    <ClCompile Include="dodo1.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="system\system.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="Game.h" />
+    <ClInclude Include="ColliderGM.h" />
+    <ClInclude Include="GM1.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerCamera.h" />
+    <ClInclude Include="PlayerBullet.h" />
+    <ClInclude Include="Cube.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="WhiteCell.h" />
+    <ClInclude Include="HelT.h" />
+    <ClInclude Include="Sight.h" />
+    <ClInclude Include="GameOver.h" />
+    <ClInclude Include="EnemyBullet.h" />
+    <ClInclude Include="result.h" />
+    <ClInclude Include="Title.h" />
+    <ClInclude Include="Explanation.h" />
+    <ClInclude Include="Stage.h" />
+    <ClInclude Include="GM2.h" />
+    <ClInclude Include="TutorialUI.h" />
+    <ClInclude Include="Target.h" />
+    <ClInclude Include="dodo1.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Game.rc" />
+  </ItemGroup>
+</Project>
