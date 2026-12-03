@@ -11,6 +11,7 @@
 #include "Target.h"
 #include "Dodo1.h"
 #include "Gate.h"
+#include "ControlTower.h"
 
 bool GM2::isPlaying = false;
 GM2::GM2()
@@ -28,12 +29,13 @@ bool GM2::Start()
 	Time = 0.0f;
 	sky = NewGO<SkyCube>(0);
 	sky->SetType(enSkyCubeType_NightToon);
-	sky->SetScale(800.0f);
-	dodo1 = NewGO<Dodo1>(0);
+	sky->SetScale(400.0f);
+	dodo1 = NewGO<Dodo1>(1);
 	player = NewGO<Player>(0);
 	player->SetName("player");
 	Camera = NewGO<PlayerCamera>(0, "camera");
 	//stage = NewGO<Stage>(0, "stage");
+	//control = NewGO<ControlTower>(0);
 	
 
 	// ▼ステージの初期配置
@@ -127,7 +129,11 @@ void GM2::Update()
 
 	const float deltaTime = g_gameTime->GetFrameDeltaTime();
 	Time += deltaTime;
-
+	// ▼SkyCubeをカメラに追従
+	if (sky != nullptr)
+	{
+		sky->SetPosition(g_camera3D->GetPosition());
+	}
 	// ==================================================
 	// 1. 共通処理：Cubeの衝突判定
 	// ==================================================
@@ -248,9 +254,34 @@ void GM2::Update()
 		case TutorialState::Complete:
 			dodo1->TrainingMessage(5);
 			break;
-
 		case TutorialState::Error:
-			// エラー演出は今後実装
+
+			if (control != nullptr)
+			{
+				int index = control->logIndex;
+
+				if (index >= 9)
+				{
+					dodo1->EmergencyMessage(4);
+				}
+				else if (index >= 7)
+				{
+					dodo1->EmergencyMessage(3);
+				}
+				else if (index >= 5)
+				{
+					dodo1->EmergencyMessage(2);
+				}
+				else if (index >= 3)
+				{
+					dodo1->EmergencyMessage(1);
+				}
+				else if (index >= 1)
+				{
+					dodo1->EmergencyMessage(0);
+				}
+			}
+
 			break;
 		}
 	}
@@ -287,7 +318,7 @@ void GM2::Update()
 		SpawnGate();
 	}
 	// ▼扉との距離を計算
-	// ▼扉との距離を計算
+// ▼扉との距離を計算
 	if (gate != nullptr &&
 		player != nullptr &&
 		player->inputEnabled)
@@ -295,25 +326,45 @@ void GM2::Update()
 		float distance =
 			gateZ - player->position.z;
 
-		// ▼一定距離以内で停止
 		if (distance <= stopDistance)
 		{
+			// ▼Player停止
 			player->inputEnabled = false;
 			player->fireRequested = false;
+
+			// ▼管制塔の通信開始
+		// ▼管制塔の通信開始
+			if (control == nullptr)
+			{
+				control = NewGO<ControlTower>(0);
+
+				state = TutorialState::Error; // 追加
+			}
 		}
 	}
-	// ▼開放テスト用（仮）
-	if (gate != nullptr &&
-		player != nullptr &&
-		!player->inputEnabled &&
+	// ▼管制塔のログ終了
+	if (control != nullptr &&
+		control->isLogComplete)
+	{
+		DeleteGO(control);
+		control = nullptr;
+
+		isControlComplete = true;
+	}
+
+	// ▼ウィンドウ消滅後に扉を開放
+	if (isControlComplete &&
+		gate != nullptr &&
 		!gate->isOpen)
 	{
-		if (g_pad[0]->IsTrigger(enButtonA))
+		gateWaitTimer += deltaTime;
+
+		if (gateWaitTimer >= gateWaitTime)
 		{
 			gate->isOpen = true;
 		}
 	}
-	// ▼扉の開放完了後に急加速
+
 	// ▼扉の開放完了後に急加速
 	if (gate != nullptr &&
 		player != nullptr &&
@@ -321,10 +372,17 @@ void GM2::Update()
 		!player->isAcceleration &&
 		!player->inputEnabled)
 	{
+		// ▼強制急加速
 		player->isHeightLimit = false;
 		player->isAcceleration = true;
 
-		// ▼Cubeの初期生成
+		// ▼ドドメキの悲鳴
+		if (dodo1 != nullptr)
+		{
+			dodo1->EmergencyMessage(5);
+		}
+
+		// ▼電脳空間用Cube生成
 		SpawnCubes();
 	}
 

@@ -31,4 +31,6 @@ public:
 	SpriteRender window1;
 	FontRender nameFont;
 	FontRender messageFont;
+	void EmergencyMessage(int nextIndex);
+	int emergencyMessageIndex = -1;
 };

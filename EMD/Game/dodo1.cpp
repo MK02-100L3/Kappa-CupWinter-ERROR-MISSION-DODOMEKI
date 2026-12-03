@@ -28,10 +28,20 @@ namespace
 		L"Press LB or RB to fire.",              // 2
 		L"Nice shot! Destroy the targets!",      // 3
 		L"Now, try hitting moving targets!",    // 4
-		L"Well done, Master! Training complete!"// 5
+		L"Well done, Master! This concludes your--" // 5
+	};
+	constexpr int TRAINING_MESSAGE_MAX =sizeof(TRAINING_MESSAGES) / sizeof(TRAINING_MESSAGES[0]);
+	const wchar_t* const EMERGENCY_MESSAGES[] =
+	{
+		L"...What?",                          // 0
+		L"Wait! Training has only just ended!", // 1
+		L"What about Master's safety?!",      // 2
+		L"Master! We've lost control!",       // 3
+		L"Wait! I'm not finished--!",         // 4
+		L"MASTER!!"                          // 5
 	};
 
-	constexpr int TRAINING_MESSAGE_MAX =sizeof(TRAINING_MESSAGES) / sizeof(TRAINING_MESSAGES[0]);
+	constexpr int EMERGENCY_MESSAGE_MAX =sizeof(EMERGENCY_MESSAGES) /sizeof(EMERGENCY_MESSAGES[0]);
 
 }
 Dodo1::Dodo1()
@@ -93,7 +103,28 @@ void Dodo1::TrainingMessage(int nextIndex)
 
 	isMessageVisible = true;
 }
+void Dodo1::EmergencyMessage(int nextIndex)
+{
+	// ▼配列の範囲外防止
+	if (nextIndex < 0 ||
+		nextIndex >= EMERGENCY_MESSAGE_MAX)
+	{
+		return;
+	}
 
+	// ▼同じコメントなら変更しない
+	if (emergencyMessageIndex == nextIndex)
+	{
+		return;
+	}
+
+	emergencyMessageIndex = nextIndex;
+
+	messageFont.SetText(
+		EMERGENCY_MESSAGES[emergencyMessageIndex]);
+
+	isMessageVisible = true;
+}
 void Dodo1::Update()
 {
 	if (!isMessageVisible)

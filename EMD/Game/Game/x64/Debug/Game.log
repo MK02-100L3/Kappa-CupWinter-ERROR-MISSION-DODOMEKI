@@ -1,18 +1,4 @@
-﻿  Cube.cpp
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Cube.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/Cube.cpp' をコンパイルしています)
-  
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\HelT.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/Cube.cpp' をコンパイルしています)
-  
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/Cube.cpp' をコンパイルしています)
-  
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\GM1.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/Cube.cpp' をコンパイルしています)
-  
-  GM2.cpp
+﻿  GM2.cpp
 C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
   (ソース ファイル '/GM2.cpp' をコンパイルしています)
   
@@ -25,16 +11,7 @@ C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Tutoria
 C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Target.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
   (ソース ファイル '/GM2.cpp' をコンパイルしています)
   
-  Player.cpp
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/Player.cpp' をコンパイルしています)
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\ControlTower.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/GM2.cpp' をコンパイルしています)
   
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/Player.cpp' をコンパイルしています)
-  
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\GM1.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/Player.cpp' をコンパイルしています)
-  
-  コードを生成中...
   Game.vcxproj -> C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Game.exe

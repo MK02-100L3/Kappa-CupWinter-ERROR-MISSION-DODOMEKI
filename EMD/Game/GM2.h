@@ -11,6 +11,7 @@ class TutorialUI;
 class Dodo1;
 class Target;
 class Gate;
+class ControlTower;
 
 class GM2 : public IGameObject
 {
@@ -61,9 +62,10 @@ public:
 	Stage* stage = nullptr;
 	TutorialUI* UI = nullptr;
 	Dodo1* dodo1 = nullptr;
+	ControlTower* control = nullptr;
 
 	// ▼Cube・ステージ
-	static constexpr int CUBE_MAX = 30;
+	static constexpr int CUBE_MAX = 7;
 	static constexpr int STAGE_MAX = 5;
 	static constexpr float STAGE_LENGTH = 572.9618f;
 
@@ -93,7 +95,10 @@ public:
 	// ▼Playerの停止位置
 	float stopZ = 0.0f;
 	float stopDistance = 700.0f;
-
+	// ▼管制塔通信終了後の待機
+	bool isControlComplete = false;
+	float gateWaitTimer = 0.0f;
+	float gateWaitTime = 0.5f;
 	// ▼扉の生成
 	void SpawnGate();
 };
