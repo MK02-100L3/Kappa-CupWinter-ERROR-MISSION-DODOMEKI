@@ -30,7 +30,7 @@
     <ClCompile Include="GM2.cpp" />
     <ClCompile Include="TutorialUI.cpp" />
     <ClCompile Include="Target.cpp" />
-    <ClCompile Include="dodo1.cpp" />
+    <ClCompile Include="Dodo1.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -57,7 +57,7 @@
     <ClInclude Include="GM2.h" />
     <ClInclude Include="TutorialUI.h" />
     <ClInclude Include="Target.h" />
-    <ClInclude Include="dodo1.h" />
+    <ClInclude Include="Dodo1.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Game.rc" />

@@ -11,7 +11,7 @@ Player::Player()
 	position = Vector3(0.0f,0.0f,-1000.0f);
 	modelRender.Init("Assets/modelData/Player/Player_Zup_NoseMinusY.tkm");
 	Quaternion rot;
-	PhysicsWorld::GetInstance()->EnableDrawDebugWireFrame();
+//	PhysicsWorld::GetInstance()->EnableDrawDebugWireFrame();
 	modelRender.SetPosition(position);
 	modelRender.Update();
 }

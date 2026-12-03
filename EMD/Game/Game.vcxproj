@@ -225,7 +225,7 @@
   <ItemGroup>
     <ClCompile Include="ColliderGM.cpp" />
     <ClCompile Include="Cube.cpp" />
-    <ClCompile Include="dodo1.cpp" />
+    <ClCompile Include="Dodo1.cpp" />
     <ClCompile Include="EnemyBullet.cpp" />
     <ClCompile Include="Explanation.cpp" />
     <ClCompile Include="Game.cpp" />
@@ -254,7 +254,7 @@
   <ItemGroup>
     <ClInclude Include="ColliderGM.h" />
     <ClInclude Include="Cube.h" />
-    <ClInclude Include="dodo1.h" />
+    <ClInclude Include="Dodo1.h" />
     <ClInclude Include="EnemyBullet.h" />
     <ClInclude Include="Explanation.h" />
     <ClInclude Include="Game.h" />

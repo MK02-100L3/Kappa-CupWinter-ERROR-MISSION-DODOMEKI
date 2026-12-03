@@ -1,15 +1,16 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "GM2.h"
-#include  "Player.h"
+#include "Player.h"
 #include "Stage.h"
 #include "PlayerCamera.h"
-#include "Sight.h""
+#include "Sight.h"
 #include "PlayerBullet.h"
 #include "ColliderGM.h"
 #include "Cube.h"
 #include "TutorialUI.h"
-#include "Player.h"
 #include "Target.h"
+#include "Dodo1.h"
+
 bool GM2::isPlaying = false;
 GM2::GM2()
 {
@@ -27,14 +28,11 @@ bool GM2::Start()
 	sky = NewGO<SkyCube>(0);
 	sky->SetType(enSkyCubeType_NightToon);
 	sky->SetScale(800.0f);
-	UI=NewGO<TutorialUI>(0);
-//	NewGO<TutorialUI>(0);
+	dodo1 = NewGO<Dodo1>(0);
 	player = NewGO<Player>(0);
 	player->SetName("player");
 	Camera = NewGO<PlayerCamera>(0, "camera");
-	stage = NewGO<Stage>(0, "stage");
-	//cubes->whiteCell = whiteCell;
-	//CubePosition[i]
+	//stage = NewGO<Stage>(0, "stage");
 	Vector3 cubePositions[CUBE_MAX] =
 	{
 		Vector3(0.0f,0.0f, 10000.0f),
@@ -50,11 +48,9 @@ bool GM2::Start()
 		cubes[i]->position = cubePositions[i];
 
 		cubes[i]->player = player;
-		//cubes[i]->whiteCell = whiteCell;
-		//cubes[i]->helT = helT;
 	}
 
-//▼ステージの初期配置
+	// ▼ステージの初期配置
 	for (int i = 0; i < STAGE_MAX; i++)
 	{
 		stages[i] = NewGO<Stage>(0);
@@ -67,7 +63,6 @@ bool GM2::Start()
 	}
 	sight = NewGO<Sight>(0, "sight");
 	bullet = NewGO<PlayerBullet>(0);
-	//Ebullet = NewGO<EnemyBullet>(0);
 
 	Timer.SetPosition({ 0.0f,500.0f,0.0f });
 	Timer.SetColor(g_vec4White);
@@ -90,9 +85,12 @@ void GM2::Update()
 		return;
 	}
 
-	Time += g_gameTime->GetFrameDeltaTime();
+	const float deltaTime = g_gameTime->GetFrameDeltaTime();
+	Time += deltaTime;
 
-	// Cubeの衝突判定
+	// ==================================================
+	// 1. 共通処理：Cubeの衝突判定
+	// ==================================================
 	for (int i = 0; i < CUBE_MAX; i++)
 	{
 		if (cubes[i] == nullptr)
@@ -103,7 +101,118 @@ void GM2::Update()
 		colliderGM.PlayerCube(player, cubes[i]);
 	}
 
-	// 無限廊下の生成処理
+	// ==================================================
+	// 2. 状態遷移：条件を判定してstateを変更
+	// ==================================================
+	const TutorialState previousState = state;
+
+	if (dodo1 != nullptr)
+	{
+		switch (state)
+		{
+		case TutorialState::Intro:
+			if (dodo1->IsIntroComplete())
+			{
+				state = TutorialState::Move;
+			}
+			break;
+
+		case TutorialState::Move:
+			if (UI != nullptr &&
+				!UI->drawMoveHorizontal &&
+				!UI->drawMoveVertical)
+			{
+				state = TutorialState::Aim;
+			}
+			break;
+
+		case TutorialState::Aim:
+			if (UI != nullptr && UI->IsTutorialComplete())
+			{
+				state = TutorialState::Fire;
+			}
+			break;
+
+		case TutorialState::Fire:
+			if (targetScore >= 1)
+			{
+				state = TutorialState::FixedTarget;
+			}
+			break;
+
+		case TutorialState::FixedTarget:
+			if (isMovingTarget)
+			{
+				state = TutorialState::MovingTarget;
+			}
+			break;
+
+		case TutorialState::MovingTarget:
+			if (isShootingComplete)
+			{
+				state = TutorialState::Complete;
+			}
+			break;
+
+		case TutorialState::Complete:
+		case TutorialState::Error:
+			break;
+		}
+	}
+
+	// ==================================================
+	// 3. 状態別処理：コメント・生成・演出
+	// ==================================================
+	if (dodo1 != nullptr)
+	{
+		switch (state)
+		{
+		case TutorialState::Intro:
+			// 自己紹介はDodo1側で進行
+			break;
+
+		case TutorialState::Move:
+			if (UI == nullptr)
+			{
+				UI = NewGO<TutorialUI>(0);
+			}
+			dodo1->TrainingMessage(0);
+			break;
+
+		case TutorialState::Aim:
+			dodo1->TrainingMessage(1);
+			break;
+
+		case TutorialState::Fire:
+			// 初回のみ：最初の的を即座に生成させる
+			if (previousState != state)
+			{
+				targetSpawnTimer = targetSpawnInterval;
+			}
+			dodo1->TrainingMessage(2);
+			break;
+
+		case TutorialState::FixedTarget:
+			dodo1->TrainingMessage(3);
+			break;
+
+		case TutorialState::MovingTarget:
+			dodo1->TrainingMessage(4);
+			break;
+
+		case TutorialState::Complete:
+			dodo1->TrainingMessage(5);
+			break;
+
+		case TutorialState::Error:
+			// エラー演出は今後実装
+			break;
+		}
+	}
+
+	// ==================================================
+	// 4. 共通処理：無限廊下
+	// ==================================================
 	for (int i = 0; i < STAGE_MAX; i++)
 	{
 		if (stages[i] == nullptr)
@@ -111,36 +220,39 @@ void GM2::Update()
 			continue;
 		}
 
-		float endZ =
-			stages[i]->position.z + STAGE_LENGTH;
+		float endZ = stages[i]->position.z + STAGE_LENGTH;
 
 		while (endZ < player->position.z - 600.0f)
 		{
-			stages[i]->position.z +=
-				STAGE_LENGTH * STAGE_MAX;
-
-			endZ =
-				stages[i]->position.z + STAGE_LENGTH;
+			stages[i]->position.z += STAGE_LENGTH * STAGE_MAX;
+			endZ = stages[i]->position.z + STAGE_LENGTH;
 		}
 	}
-	// ▼操作説明が終了したら的を生成
 
-	if (UI != nullptr &&
-		UI->IsTutorialComplete() &&
-		!isShootingComplete)
+	// ==================================================
+	// 5. 射撃訓練中の的の生成
+	// ==================================================
+	switch (state)
 	{
-		targetSpawnTimer +=
-			g_gameTime->GetFrameDeltaTime();
-
-		if (targetSpawnTimer >= targetSpawnInterval)
+	case TutorialState::Fire:
+	case TutorialState::FixedTarget:
+	case TutorialState::MovingTarget:
+		if (!isShootingComplete)
 		{
-			SpawnTarget();
+			targetSpawnTimer += deltaTime;
 
-			targetSpawnTimer = 0.0f;
+			if (targetSpawnTimer >= targetSpawnInterval)
+			{
+				SpawnTarget();
+				targetSpawnTimer = 0.0f;
+			}
 		}
+		break;
+
+	default:
+		break;
 	}
 }
-
 
 void GM2::SpawnTarget()
 {
@@ -187,7 +299,7 @@ void GM2::AddTargetScore()
 		isShootingComplete = true;
 	}
 }
-void GM2::Render(RenderContext&rc)
+void GM2::Render(RenderContext& rc)
 {
 	wchar_t text[400];
 	swprintf_s(text, L"Time: %.1f", Time);
@@ -197,20 +309,37 @@ void GM2::Render(RenderContext&rc)
 	HP1.SetText(text);
 	HP1.Draw(rc);
 	swprintf_s(text, L"HP:%0.f", bullet->BulletHP);
-	HP2.SetText(text);
+	HP2.SetText(text); // 現在は描画していない
 
-	if (UI != nullptr && UI->IsTutorialComplete())
-	{
-		swprintf_s(text,L"SCORE: %d / %d",targetScore,CLEAR_SCORE);
-
-		ScoreUI.SetText(text);
-		ScoreUI.Draw(rc);
-	}
-
-	///////////
+	// ▼座標表示（デバッグ用）
 	swprintf_s(text, L"X:%0.1f"" Y:%0.1f"" Z:%0.1f", player->position.x, player->position.y, player->position.z);
 	model1.SetText(text);
 	model1.Draw(rc);
-	
+	// ▼状態によるUI表示
+	switch (state)
+	{
+	case TutorialState::Fire:
+	case TutorialState::FixedTarget:
+	case TutorialState::MovingTarget:
+	case TutorialState::Complete:
+
+		swprintf_s(text, L"SCORE: %d / %d",
+			targetScore, CLEAR_SCORE);
+
+		ScoreUI.SetText(text);
+		ScoreUI.Draw(rc);
+
+		break;
+
+	case TutorialState::Error:
+
+		// ▼エラーウィンドウなどを表示予定
+
+		break;
+
+	default:
+
+		break;
+	}
 
 }
