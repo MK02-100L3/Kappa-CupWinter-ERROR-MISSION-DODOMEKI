@@ -10,6 +10,7 @@ class Cube;
 class TutorialUI;
 class Dodo1;
 class Target;
+class GM1;
 class Gate;
 class ControlTower;
 
@@ -101,4 +102,20 @@ public:
 	float gateWaitTime = 0.5f;
 	// ▼扉の生成
 	void SpawnGate();
+	float transferTimer = 0.0f;
+	float transferTime = 3.0f;
+
+	// ▼本編ステージの配置
+	float mainStageZ = 0.0f;
+	float mainStageDistance = 10000.0f;
+	bool isMainStagePrepared = false;
+
+	// ▼転送用Cubeの再配置
+	bool isCubeLoop = true;
+	// ▼本編ゲームマネージャー
+	GM1* gm1 = nullptr;
+
+	// ▼本編への遷移
+	void PrepareMainStage();
+	void TransferToGM1();
 };

@@ -12,6 +12,7 @@
 #include "Dodo1.h"
 #include "Gate.h"
 #include "ControlTower.h"
+#include "GM1.h"
 
 bool GM2::isPlaying = false;
 GM2::GM2()
@@ -386,13 +387,41 @@ void GM2::Update()
 		SpawnCubes();
 	}
 
-	// ▼急加速中のCube再配置
+	// ▼急加速中の転送演出
 	if (player != nullptr &&
 		player->isAcceleration)
 	{
+		// ▼転送時間の計測
+		transferTimer += deltaTime;
+
+		// ▼本編ステージの先行生成
+		if (!isMainStagePrepared &&
+			transferTimer >= transferTime)
+		{
+			mainStageZ =
+				player->position.z + mainStageDistance;
+
+			isMainStagePrepared = true;
+
+			// ▼Cubeの再配置停止
+			isCubeLoop = false;
+
+			// ▼本編ステージ生成
+			PrepareMainStage();
+		}
+
+		// ▼Cubeの再配置・削除
 		UpdateCubes();
+
+		// ▼本編ステージへの到達判定
+		if (isMainStagePrepared &&
+			gm1 != nullptr &&
+			player->position.z >= mainStageZ)
+		{
+			TransferToGM1();
+			return;
+		}
 	}
-	
 	// ==================================================
 	// 5. 射撃訓練中の的の生成
 	// ==================================================
@@ -525,6 +554,14 @@ void GM2::UpdateCubes()
 		if (cube->position.z <
 			player->position.z - 1500.0f)
 		{
+			// ▼再配置停止中は削除
+			if (!isCubeLoop)
+			{
+				DeleteGO(cube);
+				cubes[i] = nullptr;
+				continue;
+			}
+
 			// ▼前方のランダム座標へ再配置
 			cube->position = RandomCubePosition();
 
@@ -549,8 +586,100 @@ void GM2::UpdateCubes()
 		}
 	}
 }
+void GM2::PrepareMainStage()
+{
+	// ▼二重生成防止
+	if (gm1 != nullptr)
+	{
+		return;
+	}
+
+	gm1 = NewGO<GM1>(0);
+
+	// ▼既存オブジェクトの引き継ぎ
+	gm1->player = player;
+	gm1->Camera = Camera;
+	gm1->sky = sky;
+	gm1->sight = sight;
+	gm1->bullet = bullet;
+
+	// ▼本編ステージの配置基準
+	gm1->mainStageZ = mainStageZ;
+
+	// ▼転送中はゲーム進行を停止
+	gm1->isTutorialTransfer = true;
+	gm1->isWaitingTransfer = true;
+}
+void GM2::TransferToGM1()
+{
+	if (gm1 == nullptr || player == nullptr)
+	{
+		return;
+	}
+
+	// ▼急加速終了
+	player->isAcceleration = false;
+	player->isHeightLimit = true;
+	player->inputEnabled = true;
+	player->forwardSpeed = 500.0f;
+
+	// ▼転送用Cubeの削除
+	for (int i = 0; i < CUBE_MAX; i++)
+	{
+		if (cubes[i] != nullptr)
+		{
+			DeleteGO(cubes[i]);
+			cubes[i] = nullptr;
+		}
+	}
+
+	// ▼訓練施設の削除
+	for (int i = 0; i < STAGE_MAX; i++)
+	{
+		if (stages[i] != nullptr)
+		{
+			DeleteGO(stages[i]);
+			stages[i] = nullptr;
+		}
+	}
+
+	// ▼扉削除
+	if (gate != nullptr)
+	{
+		DeleteGO(gate);
+		gate = nullptr;
+	}
+
+	// ▼訓練用UI削除
+	if (UI != nullptr)
+	{
+		DeleteGO(UI);
+		UI = nullptr;
+	}
+
+	// ▼チュートリアル用ドドメキ削除
+	if (dodo1 != nullptr)
+	{
+		DeleteGO(dodo1);
+		dodo1 = nullptr;
+	}
+
+	// ▼本編開始
+	gm1->isWaitingTransfer = false;
+
+	// ▼GM2停止
+	isPlaying = false;
+
+	// ▼GM2自身を削除
+	DeleteGO(this);
+}
 void GM2::Render(RenderContext& rc)
 {
+	if (!isPlaying)
+	{
+		return;
+	}
+
 	wchar_t text[400];
 	swprintf_s(text, L"Time: %.1f", Time);
 	Timer.SetText(text);

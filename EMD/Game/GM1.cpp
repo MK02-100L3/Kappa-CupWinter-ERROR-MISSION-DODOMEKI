@@ -25,19 +25,37 @@ bool GM1:: Start()
 
 	Time = 0.0f;
 	score = 0;
-	sky = NewGO<SkyCube>(0);
-	sky->SetType(enSkyCubeType_NightToon);
-	sky->SetScale(800.0f);
+	// ▼SkyCube
+	if (sky == nullptr)
+	{
+		sky = NewGO<SkyCube>(0);
+		sky->SetType(enSkyCubeType_NightToon);
+		sky->SetScale(800.0f);
+	}
+
 	whiteCellKillCount = 0;
 	helTKillCount = 0;
-	player = NewGO<Player>(0);
-	player->SetName("player");
-	Camera = NewGO<PlayerCamera>(0,"camera");
+
+	// ▼Player
+	if (player == nullptr)
+	{
+		player = NewGO<Player>(0);
+		player->SetName("player");
+	}
+
+	// ▼Camera
+	if (Camera == nullptr)
+	{
+		Camera = NewGO<PlayerCamera>(0, "camera");
+	}
 	//stage = NewGO<Stage>(0,"stage");
 	//cubes->whiteCell = whiteCell;
 	//CubePosition[i]
-	whiteCell = NewGO<WhiteCell>(0);
-	helT = NewGO<HelT>(0);
+	if (!isTutorialTransfer)
+	{
+		whiteCell = NewGO<WhiteCell>(0);
+		helT = NewGO<HelT>(0);
+	}
 	Vector3 cubePositions[CUBE_MAX] =
 	{
 		Vector3(0.0f,0.0f, 500.0f),
@@ -51,31 +69,37 @@ bool GM1:: Start()
 		cubes[i] = NewGO<Cube>(0);
 
 		cubes[i]->position = cubePositions[i];
-
+		cubes[i]->position.z += mainStageZ;
 		cubes[i]->player = player;
 		cubes[i]->whiteCell = whiteCell;
 		cubes[i]->helT = helT;
 	}
-	// ▼ステージの連続生成
-	// float stageLength = 572.9618f;
-	// for (int i = 0; i < STAGE_MAX; i++)
-	// {
-	// stages[i] = NewGO<Stage>(0);
-	// stages[i]->position = Vector3(0.0f,0.0f,stageLength * i);
-	///}
-//▼ステージの初期配置
-for (int i = 0; i < STAGE_MAX; i++)
-{
-	stages[i] = NewGO<Stage>(0);
 
-	stages[i]->position = Vector3(
-		0.0f,
-		0.0f,
-		STAGE_LENGTH * i
-	);
-}
-	sight = NewGO<Sight>(0,"sight");
-	bullet = NewGO<PlayerBullet>(0);
+	// ▼Sight
+	if (sight == nullptr)
+	{
+		sight = NewGO<Sight>(0, "sight");
+	}
+
+	// ▼PlayerBullet
+	if (bullet == nullptr)
+	{
+		bullet = NewGO<PlayerBullet>(0);
+	}
+
+	// ▼ステージの初期配置
+	for (int i = 0; i < STAGE_MAX; i++)
+	{
+		stages[i] = NewGO<Stage>(0);
+
+		stages[i]->position = Vector3(
+			0.0f,
+			0.0f,
+			mainStageZ + STAGE_LENGTH * i
+		);
+	}
+	//sight = NewGO<Sight>(0,"sight");
+	//bullet = NewGO<PlayerBullet>(0);
 	//Ebullet = NewGO<EnemyBullet>(0);
 
 	Timer.SetPosition({ 0.0f,500.0f,0.0f });
@@ -92,12 +116,21 @@ for (int i = 0; i < STAGE_MAX; i++)
 }
 void GM1::Update()
 {
-	if (!isPlaying)
+	if (!isPlaying || isWaitingTransfer)
 	{
 		return;
 	}
 
+	// ▼SkyCubeのカメラ追従
+	if (sky != nullptr)
+	{
+		sky->SetPosition(
+			g_camera3D->GetPosition()
+		);
+	}
+
 	Time += g_gameTime->GetFrameDeltaTime();
+
 
 	// ▼白血球型の死亡判定
 	if (whiteCell != nullptr)
@@ -149,7 +182,8 @@ void GM1::Update()
 	}
 
 	// ▼ゲームクリア判定
-	if (whiteCell == nullptr &&
+	if (!isTutorialTransfer &&
+		whiteCell == nullptr &&
 		helT == nullptr)
 	{
 		Finish(true);
@@ -266,6 +300,10 @@ void GM1::Finish(bool isClear)
 
 void GM1::Render(RenderContext& rc)
 {
+	if (!isPlaying || isWaitingTransfer)
+	{
+		return;
+	}
 	wchar_t text[400];
 	swprintf_s(text, L"Time: %.1f", Time);
 	Timer.SetText(text);

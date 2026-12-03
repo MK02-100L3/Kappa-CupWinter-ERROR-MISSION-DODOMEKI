@@ -22,8 +22,6 @@ public:
 
 	ModelRender modelRender;
 	//ポインタ達
-	Player* player;
-	PlayerCamera* Camera;
 	//static constexpr int CUBE_MAX = 1;
 	//Cube* cubes;//[CUBE_MAX] = {};
 	static constexpr int CUBE_MAX = 3;
@@ -35,13 +33,18 @@ public:
 
 	SkyCube* sky = nullptr;
 	Cube* cubes[CUBE_MAX] = {};
-	WhiteCell* whiteCell;
-	HelT* helT;
-	Sight* sight;
-	PlayerBullet* bullet;
-	EnemyBullet* Ebullet;
 	ColliderGM colliderGM;
-	Stage* stage;
+
+	Player* player = nullptr;
+	PlayerCamera* Camera = nullptr;
+	WhiteCell* whiteCell = nullptr;
+	HelT* helT = nullptr;
+	Sight* sight = nullptr;
+	PlayerBullet* bullet = nullptr;
+	EnemyBullet* Ebullet = nullptr;
+	Stage* stage = nullptr;
+
+
 	float Time;
 	FontRender Timer;
 	FontRender HP1;
@@ -49,7 +52,6 @@ public:
 
 	FontRender model1;
 	
-
 
 	static bool isPlaying;
 
@@ -59,7 +61,12 @@ public:
 	int helTKillCount = 0;
 
 	void Finish(bool isClear);
+	// ▼チュートリアルからの遷移管理
+	bool isTutorialTransfer = false;
 
-
+	// ▼本編ステージの基準座標
+	float mainStageZ = 0.0f;
+	// ▼転送終了まで本編を待機
+	bool isWaitingTransfer = false;
 };
 
