@@ -10,6 +10,7 @@
 #include "TutorialUI.h"
 #include "Target.h"
 #include "Dodo1.h"
+#include "Gate.h"
 
 bool GM2::isPlaying = false;
 GM2::GM2()
@@ -33,24 +34,10 @@ bool GM2::Start()
 	player->SetName("player");
 	Camera = NewGO<PlayerCamera>(0, "camera");
 	//stage = NewGO<Stage>(0, "stage");
-	Vector3 cubePositions[CUBE_MAX] =
-	{
-		Vector3(0.0f,0.0f, 10000.0f),
-		Vector3(800.0f, 100.0f, 100000000.0f),
-		Vector3(0.0f, -100.0f, 10000000.0f)
-	};
-
-	// ▼Cubeの複数生成
-	for (int i = 0; i < CUBE_MAX; i++)
-	{
-		cubes[i] = NewGO<Cube>(0);
-
-		cubes[i]->position = cubePositions[i];
-
-		cubes[i]->player = player;
-	}
+	
 
 	// ▼ステージの初期配置
+//// ▼ステージの初期配置
 	for (int i = 0; i < STAGE_MAX; i++)
 	{
 		stages[i] = NewGO<Stage>(0);
@@ -61,8 +48,11 @@ bool GM2::Start()
 			STAGE_LENGTH * i
 		);
 	}
+
 	sight = NewGO<Sight>(0, "sight");
 	bullet = NewGO<PlayerBullet>(0);
+
+	//gate = NewGO<Gate>(0);
 
 	Timer.SetPosition({ 0.0f,500.0f,0.0f });
 	Timer.SetColor(g_vec4White);
@@ -78,6 +68,56 @@ bool GM2::Start()
 	
 	return true;
 }
+void GM2::SpawnGate()
+{
+	// ▼二重生成防止
+	if (gate != nullptr || player == nullptr)
+	{
+		return;
+	}
+
+	// ▼最も奥にあるStageの終端を探す
+	float maxZ = player->position.z;
+	bool found = false;
+
+	for (int i = 0; i < STAGE_MAX; i++)
+	{
+		if (stages[i] == nullptr)
+		{
+			continue;
+		}
+
+		float endZ =
+			stages[i]->position.z + STAGE_LENGTH;
+
+		if (endZ > maxZ)
+		{
+			maxZ = endZ;
+			found = true;
+		}
+	}
+
+	if (!found)
+	{
+		return;
+	}
+
+	// ▼扉と停止位置の確定
+	gateZ = maxZ;
+	stopZ = gateZ - stopDistance;
+
+	// ▼扉の生成
+	gate = NewGO<Gate>(0);
+
+	gate->position1 =
+		Vector3(0.0f, 0.0f, gateZ);
+
+	gate->position2 =
+		Vector3(0.0f, 0.0f, gateZ);
+
+	// ▼無限廊下の再配置停止
+	isStageLoop = false;
+}
 void GM2::Update()
 {
 	if (!isPlaying)
@@ -91,14 +131,19 @@ void GM2::Update()
 	// ==================================================
 	// 1. 共通処理：Cubeの衝突判定
 	// ==================================================
-	for (int i = 0; i < CUBE_MAX; i++)
+	// ▼急加速中はCubeとの接触判定を行わない
+	if (player != nullptr &&
+		!player->isAcceleration)
 	{
-		if (cubes[i] == nullptr)
+		for (int i = 0; i < CUBE_MAX; i++)
 		{
-			continue;
-		}
+			if (cubes[i] == nullptr)
+			{
+				continue;
+			}
 
-		colliderGM.PlayerCube(player, cubes[i]);
+			colliderGM.PlayerCube(player, cubes[i]);
+		}
 	}
 
 	// ==================================================
@@ -211,24 +256,85 @@ void GM2::Update()
 	}
 
 	// ==================================================
-	// 4. 共通処理：無限廊下
-	// ==================================================
-	for (int i = 0; i < STAGE_MAX; i++)
+// 4. 共通処理：無限廊下
+// ==================================================
+	if (isStageLoop)
 	{
-		if (stages[i] == nullptr)
+		for (int i = 0; i < STAGE_MAX; i++)
 		{
-			continue;
-		}
+			if (stages[i] == nullptr)
+			{
+				continue;
+			}
 
-		float endZ = stages[i]->position.z + STAGE_LENGTH;
+			float endZ =
+				stages[i]->position.z + STAGE_LENGTH;
 
-		while (endZ < player->position.z - 600.0f)
-		{
-			stages[i]->position.z += STAGE_LENGTH * STAGE_MAX;
-			endZ = stages[i]->position.z + STAGE_LENGTH;
+			while (endZ < player->position.z - 600.0f)
+			{
+				stages[i]->position.z +=
+					STAGE_LENGTH * STAGE_MAX;
+
+				endZ =
+					stages[i]->position.z + STAGE_LENGTH;
+			}
 		}
 	}
 
+	// ▼射撃訓練終了後に扉を生成
+	if (isShootingComplete && gate == nullptr)
+	{
+		SpawnGate();
+	}
+	// ▼扉との距離を計算
+	// ▼扉との距離を計算
+	if (gate != nullptr &&
+		player != nullptr &&
+		player->inputEnabled)
+	{
+		float distance =
+			gateZ - player->position.z;
+
+		// ▼一定距離以内で停止
+		if (distance <= stopDistance)
+		{
+			player->inputEnabled = false;
+			player->fireRequested = false;
+		}
+	}
+	// ▼開放テスト用（仮）
+	if (gate != nullptr &&
+		player != nullptr &&
+		!player->inputEnabled &&
+		!gate->isOpen)
+	{
+		if (g_pad[0]->IsTrigger(enButtonA))
+		{
+			gate->isOpen = true;
+		}
+	}
+	// ▼扉の開放完了後に急加速
+	// ▼扉の開放完了後に急加速
+	if (gate != nullptr &&
+		player != nullptr &&
+		gate->isOpenComplete &&
+		!player->isAcceleration &&
+		!player->inputEnabled)
+	{
+		player->isHeightLimit = false;
+		player->isAcceleration = true;
+
+		// ▼Cubeの初期生成
+		SpawnCubes();
+	}
+
+	// ▼急加速中のCube再配置
+	if (player != nullptr &&
+		player->isAcceleration)
+	{
+		UpdateCubes();
+	}
+	
 	// ==================================================
 	// 5. 射撃訓練中の的の生成
 	// ==================================================
@@ -297,6 +403,92 @@ void GM2::AddTargetScore()
 	if (targetScore >= CLEAR_SCORE)
 	{
 		isShootingComplete = true;
+	}
+}
+Vector3 GM2::RandomCubePosition()
+{
+	Vector3 pos;
+
+	// ▼左右：Player基準±2500
+	pos.x = player->position.x +
+		static_cast<float>(rand() % 5001 - 2500);
+
+	// ▼上下：Player基準±2500
+	pos.y = player->position.y +
+		static_cast<float>(rand() % 5001 - 2500);
+
+	// ▼前方：2000～8000
+	pos.z = player->position.z +
+		static_cast<float>(rand() % 6001 + 2000);
+
+	return pos;
+}
+void GM2::SpawnCubes()
+{
+	if (player == nullptr)
+	{
+		return;
+	}
+
+	for (int i = 0; i < CUBE_MAX; i++)
+	{
+		if (cubes[i] != nullptr)
+		{
+			continue;
+		}
+
+		cubes[i] = NewGO<Cube>(0);
+
+		cubes[i]->player = player;
+
+		cubes[i]->position = RandomCubePosition();
+
+		// ▼高さ制限解除
+		cubes[i]->isHeightLimit = false;
+	}
+}
+void GM2::UpdateCubes()
+{
+	if (player == nullptr)
+	{
+		return;
+	}
+
+	for (int i = 0; i < CUBE_MAX; i++)
+	{
+		Cube* cube = cubes[i];
+
+		if (cube == nullptr)
+		{
+			continue;
+		}
+
+		// ▼Playerの後方に行った場合
+		if (cube->position.z <
+			player->position.z - 1500.0f)
+		{
+			// ▼前方のランダム座標へ再配置
+			cube->position = RandomCubePosition();
+
+			// ▼移動状態をリセット
+			cube->moved = 0.0f;
+			cube->C = rand() % 6 + 1;
+
+			cube->displacement =
+				Vector3(0.0f, 0.0f, 0.0f);
+
+			// ▼接触状態をリセット
+			cube->isHitPlayer = false;
+			cube->isHitWhiteCell = false;
+			cube->isHithelT = false;
+
+			// ▼コライダー同期
+			cube->SyncCollider();
+
+			// ▼モデル同期
+			cube->modelRender.SetPosition(cube->position);
+			cube->modelRender.Update();
+		}
 	}
 }
 void GM2::Render(RenderContext& rc)

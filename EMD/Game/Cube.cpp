@@ -229,8 +229,9 @@ void Cube::HelTPush()
 }
 void Cube::PlayerPush()
 {
-
-	if (player == nullptr)
+	// ▼急加速中は押し出さない
+	if (player == nullptr ||
+		player->isAcceleration)
 	{
 		return;
 	}
@@ -238,13 +239,11 @@ void Cube::PlayerPush()
 	player->position += displacement;
 	player->HeightLimit();
 
-	// Player側のコライダーとモデルを同期
 	player->SyncCollider();
 
 	player->modelRender.SetPosition(player->position);
 	player->modelRender.Update();
 }
-
 void Cube::WhiteCellPusu()
 {
 	if (whiteCell == nullptr)

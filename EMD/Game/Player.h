@@ -34,5 +34,13 @@ public:
 	float forwardSpeed = 500.0f;
 	void StageMove(const Vector3& displacement);
 	void HeightLimit();
+
+	// ▼強制急加速
+	bool isAcceleration = false;
+
+	float accelerationPower = 1500.0f;
+	float maxForwardSpeed = 5000.0f;
+
+	void Acceleration();
 };
 

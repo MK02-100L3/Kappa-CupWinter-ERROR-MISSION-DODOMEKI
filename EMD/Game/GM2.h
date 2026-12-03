@@ -10,6 +10,7 @@ class Cube;
 class TutorialUI;
 class Dodo1;
 class Target;
+class Gate;
 
 class GM2 : public IGameObject
 {
@@ -42,8 +43,8 @@ public:
 	static bool isPlaying;
 	float Time = 0.0f;
 
-	static constexpr int FIXED_SCORE = 10;
-	static constexpr int CLEAR_SCORE = 30;
+	static constexpr int FIXED_SCORE = 5;
+	static constexpr int CLEAR_SCORE = 10;
 	int targetScore = 0;
 	bool isMovingTarget = false;
 	bool isShootingComplete = false;
@@ -62,18 +63,37 @@ public:
 	Dodo1* dodo1 = nullptr;
 
 	// ▼Cube・ステージ
-	static constexpr int CUBE_MAX = 3;
+	static constexpr int CUBE_MAX = 30;
 	static constexpr int STAGE_MAX = 5;
 	static constexpr float STAGE_LENGTH = 572.9618f;
 
 	Cube* cubes[CUBE_MAX] = {};
 	Stage* stages[STAGE_MAX] = {};
 	ColliderGM colliderGM;
-
+	// ▼電脳空間のCube管理
+	void SpawnCubes();
+	void UpdateCubes();
+	Vector3 RandomCubePosition();
 	// ▼フォント・UI
 	FontRender Timer;
 	FontRender HP1;
 	FontRender HP2;
 	FontRender model1;
 	FontRender ScoreUI;
+
+
+	Gate* gate = nullptr;
+
+	// ▼ステージの再配置
+	bool isStageLoop = true;
+
+	// ▼扉の座標
+	float gateZ = 0.0f;
+
+	// ▼Playerの停止位置
+	float stopZ = 0.0f;
+	float stopDistance = 700.0f;
+
+	// ▼扉の生成
+	void SpawnGate();
 };

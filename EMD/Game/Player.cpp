@@ -62,48 +62,41 @@ void Player::Update()
 		return;
 	}
 
-	Attack();
-
 	// ▼移動・回転前の情報を保存
 	Vector3 oldPosition = position;
 	Quaternion oldRotation = modelRot;
 
-	Move();
-	Tilet();
+	// ▼通常操作
+	if (inputEnabled)
+	{
+		Attack();
+		Move();
+		Tilet();
+	}
+	// ▼強制急加速
+	else if (isAcceleration)
+	{
+		Acceleration();
+	}
 
+	// ▼コライダー同期
 	SyncCollider();
 
-	// ▼移動後の接触判定
-	//if (ColliderGM::CheckPlayerCube(this))
-	//{
-	//	// ▼移動・回転を取り消す
-	//	position = oldPosition;
-	//	modelRot = oldRotation;
-
-	//	// ▼Colliderも元に戻す
-	//	SyncCollider();
-	//}
-	if (ColliderGM::CheckPlayerCube(this))
+	if (!isAcceleration &&
+		ColliderGM::CheckPlayerCube(this))
 	{
 		position = oldPosition;
 		modelRot = oldRotation;
 
 		SyncCollider();
 	}
+	
 
+	// ▼モデル更新
 	modelRender.SetPosition(position);
 	modelRender.SetRotation(modelRot);
 	modelRender.Update();
-	// ▼TKMモデルの向き補正
-	//Quaternion offsetRot;
-	//offsetRot.SetRotationDegY(90.0f);
-
-	//// ▼描画モデルにだけ補正を適用
-	//modelRender.SetPosition(position);
-	//modelRender.SetRotation(modelRot * offsetRot);
-	//modelRender.Update();
 }
-
 void Player::Attack()
 {
 	if (!inputEnabled)
@@ -241,6 +234,22 @@ void Player::Tilet()
 	modelRender.Update();
 	//合成
 	/*modelRot = pitchRot * rollRot;*/
+}
+void Player::Acceleration()
+{
+	float deltaTime =
+		g_gameTime->GetFrameDeltaTime();
+
+	forwardSpeed += accelerationPower * deltaTime;
+
+	// ▼最高速度制限
+	if (forwardSpeed > maxForwardSpeed)
+	{
+		forwardSpeed = maxForwardSpeed;
+	}
+
+	// ▼強制前進
+	position.z += forwardSpeed * deltaTime;
 }
 void Player::HeightLimit()
 {

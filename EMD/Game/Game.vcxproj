@@ -230,6 +230,7 @@
     <ClCompile Include="Explanation.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameOver.cpp" />
+    <ClCompile Include="Gate.cpp" />
     <ClCompile Include="GM1.cpp" />
     <ClCompile Include="GM2.cpp" />
     <ClCompile Include="HelT.cpp" />
@@ -259,6 +260,7 @@
     <ClInclude Include="Explanation.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameOver.h" />
+    <ClInclude Include="Gate.h" />
     <ClInclude Include="GM1.h" />
     <ClInclude Include="GM2.h" />
     <ClInclude Include="HelT.h" />
