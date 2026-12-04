@@ -1,5 +1,4 @@
 #pragma once
-
 class Title : public IGameObject
 {
 public:
@@ -9,4 +8,5 @@ public:
 
     FontRender titleText;
     FontRender startText;
+    SpriteRender title;
 };
