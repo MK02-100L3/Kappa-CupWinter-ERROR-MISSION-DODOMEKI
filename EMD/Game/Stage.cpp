@@ -4,7 +4,7 @@
 #include "ColliderGM.h"
 Stage::Stage()
 {
-	position = Vector3(0.0f, 0.0f, 0.0f);
+	position = Vector3(0.0f, 0.0f, 4000.0f);
 	modelRender.Init("Assets/modelData/Stage/Stage1_Fixed.tkm");
 
 	//Hands On 2 PhysicsStaticObjectの初期化。

@@ -191,8 +191,8 @@ void HelT::Move()
 		return;
 	}
 
-	float minDistance = 400.0f;
-	float maxDistance = 600.0f;
+	float minDistance = 200.0f;
+	float maxDistance = 400.0f;
 
 	float moveSpeed = 550.0f;
 	float step = moveSpeed * g_gameTime->GetFrameDeltaTime();

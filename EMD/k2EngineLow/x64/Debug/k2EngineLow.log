@@ -104,7 +104,7 @@ C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\k2EngineLow\
   WaveFileBank.cpp
   TkaFile.cpp
   TkmFile.cpp
-C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\format(42): warning STL4038: The contents of <format> are available only with C++20 or later.
+C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\format(42): warning STL4038: The contents of <format> are available only with C++20 or later.
 C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\k2EngineLow\tkFile\TkmFile.cpp(540,41): warning C4267: '=': 'size_t' から 'uint16_t' に変換しました。データが失われているかもしれません。
   (ソース ファイル '/tkFile/TkmFile.cpp' をコンパイルしています)
   

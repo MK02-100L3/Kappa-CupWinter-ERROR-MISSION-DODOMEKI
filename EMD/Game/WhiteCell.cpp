@@ -192,7 +192,7 @@ void WhiteCell::Attack()
 	{
 		return;
 	}
-	float moveSpeed = 900.0f;
+	float moveSpeed = 500.0f;
 
 	float step =	moveSpeed * g_gameTime->GetFrameDeltaTime();
 
