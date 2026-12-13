@@ -14,14 +14,29 @@
 #include "ControlTower.h"
 #include "GM1.h"
 bool GM2::isPlaying = false;
+namespace
+{
+	const Vector3 MAGAZINE(650.0f, 200.0f, 0.0f);
+	const Vector3 AMMO(650.0f, 350.0f, 0.0f);
+
+	const Vector3 TIMER_POS(0.0f, 465.0f, 0.0f);
+	const Vector3 HP_FRAME_POS(700.0f, 465.0f, 0.0f);
+	const Vector3 HP_FILL_POS(515.0f, 465.0f, 0.0f);
+	const Vector3 SCORE_POS(-650.0f, 430.0f, 0.0f);
+}
+
+// ==================================================
+// 基本関数
+// ==================================================
+
 GM2::GM2()
 {
-
 }
+
 GM2::~GM2()
 {
-
 }
+
 bool GM2::Start()
 {
 	GM2::isPlaying = true;
@@ -36,7 +51,6 @@ bool GM2::Start()
 	Camera = NewGO<PlayerCamera>(0, "camera");
 	//stage = NewGO<Stage>(0, "stage");
 	//control = NewGO<ControlTower>(0);
-	
 
 	// ▼ステージの初期配置
 //// ▼ステージの初期配置
@@ -56,70 +70,66 @@ bool GM2::Start()
 
 	//gate = NewGO<Gate>(0);
 
-	Timer.SetPosition({ 0.0f,500.0f,0.0f });
+	// ▼FontRender初期化
+	Timer.SetPosition({ -100.0f, 470.0f, 0.0f });
 	Timer.SetColor(g_vec4White);
-	HP1.SetPosition({ 650.0f,-200.0f,0.0f });
-	HP1.SetColor(g_vec4White);
-	HP2.SetPosition({ 0.0f,400.0f,0.0f });
-	HP2.SetColor(g_vec4White);
+	Timer.SetText(L"00:00.00");
 
-	model1.SetPosition({ 300.0f,500.0f,0.0f });
-	model1.SetColor(g_vec4White);
-	ScoreUI.SetPosition({ -650.0f, 400.0f, 0.0f });
+	ScoreUI.SetPosition({ SCORE_POS.x - 150.0f, SCORE_POS.y + 20.0f, 0.0f });
 	ScoreUI.SetColor(g_vec4White);
-	
+	ScoreUI.SetText(L"LEFT: 10 / 10");
+	// ▼残弾数・予備弾倉数
+	AmmoUI.SetPosition({ AMMO.x + 100.0f, AMMO.y, 0.0f });
+	AmmoUI.SetColor(g_vec4White);
+	AmmoUI.SetText(L"x 00");
+
+	MagazineUI.SetPosition({ MAGAZINE.x + 100.0f, MAGAZINE.y, 0.0f });
+	MagazineUI.SetColor(g_vec4White);
+	MagazineUI.SetText(L"x 00");
+
+	// ▼弾丸アイコン
+	ammo.Init("Assets/Sprite/ammo_icon.dds", 256, 256);
+	ammo.SetPosition(AMMO);
+	ammo.SetScale(Vector3(0.5f, 0.5f, 1.0f));
+	ammo.Update();
+
+	// ▼弾倉アイコン
+	magazine.Init("Assets/Sprite/magazine_icon.dds", 256, 256);
+	magazine.SetPosition(MAGAZINE);
+	magazine.SetScale(Vector3(0.5f, 0.5f, 1.0f));
+	magazine.Update();
+
+	// ▼タイマー枠
+	TimeBer.Init("Assets/Sprite/Timer.dds", 2172, 724);
+	TimeBer.SetPosition(TIMER_POS);
+	TimeBer.SetScale(Vector3(0.2f, 0.2f, 1.0f));
+	TimeBer.Update();
+
+	// ▼HPバー外枠
+	HP.Init("Assets/Sprite/HP.dds", 2172, 724);
+	HP.SetPosition(HP_FRAME_POS);
+	HP.SetScale(Vector3(0.2f, 0.2f, 1.0f));
+	HP.Update();
+
+	// ▼HPバー本体
+	HPb.Init("Assets/Sprite/HPber.dds", 2172, 724);
+	HPb.SetPivot(Vector2(0.0f, 0.5f));
+	HPb.SetPosition(HP_FILL_POS);
+	float hpRatio = player != nullptr ? player->HP / 500.0f : 0.0f;
+	if (hpRatio < 0.0f) hpRatio = 0.0f;
+	if (hpRatio > 1.0f) hpRatio = 1.0f;
+	HPb.SetScale(Vector3(0.17f * hpRatio, 0.2f, 1.0f));
+	HPb.Update();
+
+	// ▼スコア・ターゲット枠
+	Score.Init("Assets/Sprite/Score.dds", 2172, 724);
+	Score.SetPosition(SCORE_POS);
+	Score.SetScale(Vector3(0.3f, 0.3f, 1.0f));
+	Score.Update();
+
 	return true;
 }
-void GM2::SpawnGate()
-{
-	// ▼二重生成防止
-	if (gate != nullptr || player == nullptr)
-	{
-		return;
-	}
 
-	// ▼最も奥にあるStageの終端を探す
-	float maxZ = player->position.z;
-	bool found = false;
-
-	for (int i = 0; i < STAGE_MAX; i++)
-	{
-		if (stages[i] == nullptr)
-		{
-			continue;
-		}
-
-		float endZ =
-			stages[i]->position.z + STAGE_LENGTH;
-
-		if (endZ > maxZ)
-		{
-			maxZ = endZ;
-			found = true;
-		}
-	}
-
-	if (!found)
-	{
-		return;
-	}
-
-	// ▼扉と停止位置の確定
-	gateZ = maxZ;
-	stopZ = gateZ - stopDistance;
-
-	// ▼扉の生成
-	gate = NewGO<Gate>(0);
-
-	gate->position1 =
-		Vector3(0.0f, 0.0f, gateZ);
-
-	gate->position2 =
-		Vector3(0.0f, 0.0f, gateZ);
-
-	// ▼無限廊下の再配置停止
-	isStageLoop = false;
-}
 void GM2::Update()
 {
 	if (!isPlaying)
@@ -444,7 +454,90 @@ void GM2::Update()
 	default:
 		break;
 	}
+	// ▼HPバー更新
+	if (player != nullptr)
+	{
+		float ratio = player->HP / 500.0f;
+
+		if (ratio < 0.0f) ratio = 0.0f;
+		if (ratio > 1.0f) ratio = 1.0f;
+
+		Vector3 scale(0.17f, 0.2f, 1.0f);
+		scale.x *= ratio;
+
+		HPb.SetScale(scale);
+		HPb.Update();
+	}
 }
+
+void GM2::Render(RenderContext& rc)
+{
+	if (!isPlaying || player == nullptr)
+	{
+		return;
+	}
+
+	// ▼UIアイコン描画
+	ammo.Draw(rc);
+	magazine.Draw(rc);
+	TimeBer.Draw(rc);
+	HP.Draw(rc);
+	if (player->HP > 0.0f)
+	{
+		HPb.Draw(rc);
+	}
+	wchar_t text[400];
+
+	// ▼残弾数
+	swprintf_s(text, L"x %02d", player->MAX_BULLETS - player->shotCount);
+	AmmoUI.SetText(text);
+	AmmoUI.Draw(rc);
+
+	// ▼予備弾倉数
+	swprintf_s(text, L"x %02d", player->magazineCount);
+	MagazineUI.SetText(text);
+	MagazineUI.Draw(rc);
+
+	// ▼経過時間（分:秒.百分の一秒）
+	const int totalCentiseconds = static_cast<int>(Time * 100.0f);
+
+	const int minutes = totalCentiseconds / 6000;
+	const int seconds = (totalCentiseconds / 100) % 60;
+	const int centiseconds = totalCentiseconds % 100;
+
+	swprintf_s(text, L"%02d:%02d.%02d",
+		minutes, seconds, centiseconds);
+
+	Timer.SetText(text);
+	Timer.Draw(rc);
+
+	// ▼射撃訓練中のみ残りの的数を表示
+	switch (state)
+	{
+	case TutorialState::Fire:
+	case TutorialState::FixedTarget:
+	case TutorialState::MovingTarget:
+	case TutorialState::Complete:
+	{
+		Score.Draw(rc);
+
+		int remaining = CLEAR_SCORE - targetScore;
+		if (remaining < 0) remaining = 0;
+
+		swprintf_s(text, L"LEFT: %02d / %02d", remaining, CLEAR_SCORE);
+		ScoreUI.SetText(text);
+		ScoreUI.Draw(rc);
+		break;
+	}
+
+	default:
+		break;
+	}
+}
+
+// ==================================================
+// 射撃訓練
+// ==================================================
 
 void GM2::SpawnTarget()
 {
@@ -470,6 +563,7 @@ void GM2::SpawnTarget()
 	// ▼固定的・移動的の切り替え
 	target->isMove = isMovingTarget;
 }
+
 void GM2::AddTargetScore()
 {
 	if (isShootingComplete)
@@ -491,6 +585,66 @@ void GM2::AddTargetScore()
 		isShootingComplete = true;
 	}
 }
+
+// ==================================================
+// 扉生成
+// ==================================================
+
+void GM2::SpawnGate()
+{
+	// ▼二重生成防止
+	if (gate != nullptr || player == nullptr)
+	{
+		return;
+	}
+
+	// ▼最も奥にあるStageの終端を探す
+	float maxZ = player->position.z;
+	bool found = false;
+
+	for (int i = 0; i < STAGE_MAX; i++)
+	{
+		if (stages[i] == nullptr)
+		{
+			continue;
+		}
+
+		float endZ =
+			stages[i]->position.z + STAGE_LENGTH;
+
+		if (endZ > maxZ)
+		{
+			maxZ = endZ;
+			found = true;
+		}
+	}
+
+	if (!found)
+	{
+		return;
+	}
+
+	// ▼扉と停止位置の確定
+	gateZ = maxZ;
+	stopZ = gateZ - stopDistance;
+
+	// ▼扉の生成
+	gate = NewGO<Gate>(0);
+
+	gate->position1 =
+		Vector3(0.0f, 0.0f, gateZ);
+
+	gate->position2 =
+		Vector3(0.0f, 0.0f, gateZ);
+
+	// ▼無限廊下の再配置停止
+	isStageLoop = false;
+}
+
+// ==================================================
+// 電脳空間のCube管理
+// ==================================================
+
 Vector3 GM2::RandomCubePosition()
 {
 	Vector3 pos;
@@ -509,6 +663,7 @@ Vector3 GM2::RandomCubePosition()
 
 	return pos;
 }
+
 void GM2::SpawnCubes()
 {
 	if (player == nullptr)
@@ -533,6 +688,7 @@ void GM2::SpawnCubes()
 		cubes[i]->isHeightLimit = false;
 	}
 }
+
 void GM2::UpdateCubes()
 {
 	if (player == nullptr)
@@ -585,6 +741,11 @@ void GM2::UpdateCubes()
 		}
 	}
 }
+
+// ==================================================
+// 本編への遷移
+// ==================================================
+
 void GM2::PrepareMainStage()
 {
 	// ▼二重生成防止
@@ -609,6 +770,7 @@ void GM2::PrepareMainStage()
 	gm1->isTutorialTransfer = true;
 	gm1->isWaitingTransfer = true;
 }
+
 void GM2::TransferToGM1()
 {
 	if (gm1 == nullptr || player == nullptr)
@@ -671,53 +833,4 @@ void GM2::TransferToGM1()
 
 	// ▼GM2自身を削除
 	DeleteGO(this);
-}
-void GM2::Render(RenderContext& rc)
-{
-	if (!isPlaying)
-	{
-		return;
-	}
-
-	wchar_t text[400];
-	swprintf_s(text, L"Time: %.1f", Time);
-	Timer.SetText(text);
-	Timer.Draw(rc);
-	swprintf_s(text, L"PlayerHP:%0.f", player->HP);
-	HP1.SetText(text);
-	HP1.Draw(rc);
-	swprintf_s(text, L"HP:%0.f", bullet->BulletHP);
-	HP2.SetText(text); // 現在は描画していない
-
-	// ▼座標表示（デバッグ用）
-	swprintf_s(text, L"X:%0.1f"" Y:%0.1f"" Z:%0.1f", player->position.x, player->position.y, player->position.z);
-	model1.SetText(text);
-	model1.Draw(rc);
-	// ▼状態によるUI表示
-	switch (state)
-	{
-	case TutorialState::Fire:
-	case TutorialState::FixedTarget:
-	case TutorialState::MovingTarget:
-	case TutorialState::Complete:
-
-		swprintf_s(text, L"SCORE: %d / %d",
-			targetScore, CLEAR_SCORE);
-
-		ScoreUI.SetText(text);
-		ScoreUI.Draw(rc);
-
-		break;
-
-	case TutorialState::Error:
-
-		// ▼エラーウィンドウなどを表示予定
-
-		break;
-
-	default:
-
-		break;
-	}
-
 }

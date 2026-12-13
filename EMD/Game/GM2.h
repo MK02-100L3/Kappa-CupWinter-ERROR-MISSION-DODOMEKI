@@ -17,7 +17,9 @@ class ControlTower;
 class GM2 : public IGameObject
 {
 public:
-	// ▼チュートリアルの状態
+	// ==================================================
+	// チュートリアルの状態（型定義）
+	// ==================================================
 	enum class TutorialState
 	{
 		Intro,
@@ -30,21 +32,37 @@ public:
 		Error
 	};
 
-	// ▼基本関数
+	// ==================================================
+	// 基本関数
+	// ==================================================
 	GM2();
 	~GM2();
 	bool Start();
 	void Update();
 	void Render(RenderContext& rc);
 
-	// ▼訓練・スコア
+	// ==================================================
+	// 訓練・ステージ・遷移管理関数
+	// ==================================================
 	void SpawnTarget();
 	void AddTargetScore();
+	void SpawnGate();
+	Vector3 RandomCubePosition();
+	void SpawnCubes();
+	void UpdateCubes();
+	void PrepareMainStage();
+	void TransferToGM1();
 
+	// ==================================================
+	// ゲーム進行
+	// ==================================================
 	TutorialState state = TutorialState::Intro;
 	static bool isPlaying;
 	float Time = 0.0f;
 
+	// ==================================================
+	// 訓練・スコア
+	// ==================================================
 	static constexpr int FIXED_SCORE = 5;
 	static constexpr int CLEAR_SCORE = 10;
 	int targetScore = 0;
@@ -53,8 +71,9 @@ public:
 	float targetSpawnTimer = 0.0f;
 	float targetSpawnInterval = 2.0f;
 
-
-	// ▼ゲームオブジェクト
+	// ==================================================
+	// ゲームオブジェクト・共通処理
+	// ==================================================
 	Player* player = nullptr;
 	PlayerCamera* Camera = nullptr;
 	Sight* sight = nullptr;
@@ -64,58 +83,59 @@ public:
 	TutorialUI* UI = nullptr;
 	Dodo1* dodo1 = nullptr;
 	ControlTower* control = nullptr;
+	Gate* gate = nullptr;
+	GM1* gm1 = nullptr;
+	ColliderGM colliderGM;
 
-	// ▼Cube・ステージ
-	static constexpr int CUBE_MAX = 7;
+	// ==================================================
+	// Stage管理
+	// ==================================================
 	static constexpr int STAGE_MAX = 5;
 	static constexpr float STAGE_LENGTH = 572.9618f;
-
-	Cube* cubes[CUBE_MAX] = {};
 	Stage* stages[STAGE_MAX] = {};
-	ColliderGM colliderGM;
-	// ▼電脳空間のCube管理
-	void SpawnCubes();
-	void UpdateCubes();
-	Vector3 RandomCubePosition();
-	// ▼フォント・UI
-	FontRender Timer;
-	FontRender HP1;
-	FontRender HP2;
-	FontRender model1;
-	FontRender ScoreUI;
-
-
-	Gate* gate = nullptr;
-
-	// ▼ステージの再配置
 	bool isStageLoop = true;
 
-	// ▼扉の座標
-	float gateZ = 0.0f;
+	// ==================================================
+	// Cube管理
+	// ==================================================
+	static constexpr int CUBE_MAX = 7;
+	Cube* cubes[CUBE_MAX] = {};
+	bool isCubeLoop = true;
 
-	// ▼Playerの停止位置
+	// ==================================================
+	// 扉・管制塔管理
+	// ==================================================
+	float gateZ = 0.0f;
 	float stopZ = 0.0f;
 	float stopDistance = 700.0f;
-	// ▼管制塔通信終了後の待機
 	bool isControlComplete = false;
 	float gateWaitTimer = 0.0f;
 	float gateWaitTime = 0.5f;
-	// ▼扉の生成
-	void SpawnGate();
+
+	// ==================================================
+	// 本編への遷移
+	// ==================================================
 	float transferTimer = 0.0f;
 	float transferTime = 3.0f;
-
-	// ▼本編ステージの配置
 	float mainStageZ = 0.0f;
 	float mainStageDistance = 10000.0f;
 	bool isMainStagePrepared = false;
 
-	// ▼転送用Cubeの再配置
-	bool isCubeLoop = true;
-	// ▼本編ゲームマネージャー
-	GM1* gm1 = nullptr;
+	// ==================================================
+	// FontRender
+	// ==================================================
+	FontRender Timer;
+	FontRender ScoreUI;
+	FontRender AmmoUI;
+	FontRender MagazineUI;
 
-	// ▼本編への遷移
-	void PrepareMainStage();
-	void TransferToGM1();
+	// ==================================================
+	// SpriteRender
+	// ==================================================
+	SpriteRender magazine;
+	SpriteRender ammo;
+	SpriteRender HP;
+	SpriteRender HPb;
+	SpriteRender TimeBer;
+	SpriteRender Score;
 };

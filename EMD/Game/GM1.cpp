@@ -15,21 +15,30 @@
 
 bool GM1::isPlaying = false;
 
+namespace
+{
+	const Vector3 MAGAZINE(650.0f, 200.0f, 0.0f);
+	const Vector3 AMMO(650.0f, 350.0f, 0.0f);
+
+	const Vector3 TIMER_POS(0.0f, 465.0f, 0.0f);
+	const Vector3 HP_FRAME_POS(700.0f, 465.0f, 0.0f);
+	const Vector3 HP_FILL_POS(515.0f, 465.0f, 0.0f);
+	const Vector3 SCORE_POS(-650.0f, 430.0f, 0.0f);
+}
+
+// ==================================================
+// 基本関数
+// ==================================================
+
 GM1::GM1()
 {
-	
-
-
 }
 
 GM1::~GM1()
-
 {
-
 }
 
-bool GM1:: Start()
-
+bool GM1::Start()
 {
 	//magazine = NewGO<Magazine>(0);
 	isPlaying = true;
@@ -45,22 +54,18 @@ bool GM1:: Start()
 		sky->SetScale(800.0f);
 	}
 
-
-
 	whiteCellKillCount = 0;
 	helTKillCount = 0;
 	// ▼Player
 
 	if (player == nullptr)
-
 	{
 		player = NewGO<Player>(0);
 		player->SetName("player");
 	}
-	
+
 	// ▼Camera
 	if (Camera == nullptr)
-
 	{
 		Camera = NewGO<PlayerCamera>(0, "camera");
 	}
@@ -76,61 +81,83 @@ bool GM1:: Start()
 	// ▼Sight
 
 	if (sight == nullptr)
-
 	{
-
 		sight = NewGO<Sight>(0, "sight");
-
 	}
-
-
 
 	// ▼PlayerBullet
 
 	if (bullet == nullptr)
-
 	{
-
 		bullet = NewGO<PlayerBullet>(0);
-
 	}
-
-
 
 	// ▼ステージの初期配置
 
 	for (int i = 0; i < STAGE_MAX; i++)
 	{
-
 		stages[i] = NewGO<Stage>(0);
 		stages[i]->position = Vector3(0.0f,0.0f,mainStageZ + STAGE_LENGTH * i);
-
 	}
 
-
-
-	Timer.SetPosition({ 0.0f,500.0f,0.0f });
+	// ▼FontRender初期化
+	Timer.SetPosition({ -100.0f, 470.0f, 0.0f });
 	Timer.SetColor(g_vec4White);
+	Timer.SetText(L"00:00.00");
 
-	HP1.SetPosition({ 650.0f,-200.0f,0.0f });
-	HP1.SetColor(g_vec4White);
-
-	HP2.SetPosition({ 0.0f,400.0f,0.0f });
-	HP2.SetColor(g_vec4White);
-
-	ScoreUI.SetPosition({ -650.0f, 400.0f, 0.0f });
+	ScoreUI.SetPosition({ SCORE_POS.x - 150.0f, SCORE_POS.y + 20.0f, 0.0f });
 	ScoreUI.SetColor(g_vec4White);
+	ScoreUI.SetText(L"SCORE: 000000");
+	// ▼残弾数・予備弾倉数
+	AmmoUI.SetPosition({ AMMO.x + 100.0f, AMMO.y, 0.0f });
+	AmmoUI.SetColor(g_vec4White);
+	AmmoUI.SetText(L"x 00");
 
-	model1.SetPosition({300.0f,500.0f,0.0f });
-	model1.SetColor(g_vec4White);
-
-	// ▼弾倉数UI
-	MagazineUI.SetPosition({ 650.0f, -250.0f, 0.0f });
+	MagazineUI.SetPosition({ MAGAZINE.x + 100.0f, MAGAZINE.y, 0.0f });
 	MagazineUI.SetColor(g_vec4White);
-	////////////////////
+	MagazineUI.SetText(L"x 00");
+
+	// ▼弾丸アイコン
+	ammo.Init("Assets/Sprite/ammo_icon.dds", 256, 256);
+	ammo.SetPosition(AMMO);
+	ammo.SetScale(Vector3(0.5f, 0.5f, 1.0f));
+	ammo.Update();
+
+	// ▼弾倉アイコン
+	magazine.Init("Assets/Sprite/magazine_icon.dds", 256, 256);
+	magazine.SetPosition(MAGAZINE);
+	magazine.SetScale(Vector3(0.5f, 0.5f, 1.0f));
+	magazine.Update();
+
+	// ▼タイマー枠
+	TimeBer.Init("Assets/Sprite/Timer.dds", 2172, 724);
+	TimeBer.SetPosition(TIMER_POS);
+	TimeBer.SetScale(Vector3(0.2f, 0.2f, 1.0f));
+	TimeBer.Update();
+
+	// ▼HPバー外枠
+	HP.Init("Assets/Sprite/HP.dds", 2172, 724);
+	HP.SetPosition(HP_FRAME_POS);
+	HP.SetScale(Vector3(0.2f, 0.2f, 1.0f));
+	HP.Update();
+
+	// ▼HPバー本体
+	HPb.Init("Assets/Sprite/HPber.dds", 2172, 724);
+	HPb.SetPivot(Vector2(0.0f, 0.5f));
+	HPb.SetPosition(HP_FILL_POS);
+	float hpRatio = player != nullptr ? player->HP / 500.0f : 0.0f;
+	if (hpRatio < 0.0f) hpRatio = 0.0f;
+	if (hpRatio > 1.0f) hpRatio = 1.0f;
+	HPb.SetScale(Vector3(0.17f * hpRatio, 0.2f, 1.0f));
+	HPb.Update();
+
+	// ▼スコア・ターゲット枠
+	Score.Init("Assets/Sprite/Score.dds", 2172, 724);
+	Score.SetPosition(SCORE_POS);
+	Score.SetScale(Vector3(0.3f, 0.3f, 1.0f));
+	Score.Update();
 
 	return true;
-
 }
 
 void GM1::Update()
@@ -179,7 +206,74 @@ void GM1::Update()
 			endZ = stages[i]->position.z + STAGE_LENGTH;
 		}
 	}
+
+	// ▼HPバー更新
+	if (player != nullptr)
+	{
+		float ratio = player->HP / 500.0f;
+
+		if (ratio < 0.0f) ratio = 0.0f;
+		if (ratio > 1.0f) ratio = 1.0f;
+
+		Vector3 scale(0.17f, 0.2f, 1.0f);
+		scale.x *= ratio;
+
+		HPb.SetScale(scale);
+		HPb.Update();
+	}
 }
+
+void GM1::Render(RenderContext& rc)
+{
+	if (!isPlaying || isWaitingTransfer || player == nullptr)
+	{
+		return;
+	}
+
+	// ▼UIアイコン描画
+	ammo.Draw(rc);
+	magazine.Draw(rc);
+	TimeBer.Draw(rc);
+	Score.Draw(rc);
+	HP.Draw(rc);
+	if (player->HP > 0.0f)
+	{
+		HPb.Draw(rc);
+	}
+	wchar_t text[400];
+
+	// ▼残弾数
+	swprintf_s(text, L"x %02d", player->MAX_BULLETS - player->shotCount);
+	AmmoUI.SetText(text);
+	AmmoUI.Draw(rc);
+
+	// ▼予備弾倉数
+	swprintf_s(text, L"x %02d", player->magazineCount);
+	MagazineUI.SetText(text);
+	MagazineUI.Draw(rc);
+
+	// ▼経過時間（分:秒.百分の一秒）
+	const int totalCentiseconds = static_cast<int>(Time * 100.0f);
+
+	const int minutes = totalCentiseconds / 6000;
+	const int seconds = (totalCentiseconds / 100) % 60;
+	const int centiseconds = totalCentiseconds % 100;
+
+	swprintf_s(text, L"%02d:%02d.%02d",
+		minutes, seconds, centiseconds);
+
+	Timer.SetText(text);
+	Timer.Draw(rc);
+
+	// ▼獲得スコア
+	swprintf_s(text, L"SCORE: %06d", score);
+	ScoreUI.SetText(text);
+	ScoreUI.Draw(rc);
+}
+
+// ==================================================
+// Enemy出現管理
+// ==================================================
 
 void GM1::UpdateSpawnFlags()
 {
@@ -195,6 +289,7 @@ void GM1::UpdateSpawnFlags()
 //}
 
 // ▼Targetと同様、空間内のX/YとPlayer前方のZを使う
+
 Vector3 GM1::RandomSpawnPosition(bool isCube)
 {
 	Vector3 pos;
@@ -308,6 +403,10 @@ bool GM1::SpawnCube()
 	}
 	return false;
 }
+
+// ==================================================
+// Enemy・Cube更新
+// ==================================================
 
 void GM1::UpdateEnemies()
 {
@@ -479,19 +578,17 @@ void GM1::UpdateCubes()
 	}
 }
 
+// ==================================================
+// ゲーム終了・リザルト
+// ==================================================
+
 void GM1::Finish(bool isClear)
-
 {
-
 	isPlaying = false;
-
-
 
 	// ▼リザルト生成
 
 	result* resultScene = NewGO<result>(0);
-
-
 
 	// ▼終了時点の値を渡す
 
@@ -509,27 +606,17 @@ void GM1::Finish(bool isClear)
 
 	);
 
-
-
 	// ▼残存オブジェクトを削除
 
 	for (int i = 0; i < CUBE_MAX; i++)
-
 	{
-
 		if (cubes[i] != nullptr)
-
 		{
-
 			DeleteGO(cubes[i]);
 
 			cubes[i] = nullptr;
-
 		}
-
 	}
-
-
 
 	// ▼ゲーム終了による削除：加点なし
 	for (int i = 0; i < WHITE_CELL_MAX; i++)
@@ -550,91 +637,27 @@ void GM1::Finish(bool isClear)
 	}
 
 	if (sight != nullptr)
-
 	{
-
 		DeleteGO(sight);
 
 		sight = nullptr;
-
 	}
 
-
-
 	if (Camera != nullptr)
-
 	{
-
 		DeleteGO(Camera);
 
 		Camera = nullptr;
-
 	}
 
-
-
 	if (player != nullptr)
-
 	{
-
 		DeleteGO(player);
 
 		player = nullptr;
-
 	}
-
-
 
 	// ▼GM1自身を削除
 
 	DeleteGO(this);
-
-}
-
-
-
-void GM1::Render(RenderContext& rc)
-
-{
-
-	if (!isPlaying || isWaitingTransfer)
-
-	{
-
-		return;
-
-	}
-
-	wchar_t text[400];
-
-	swprintf_s(text, L"Time: %.1f", Time);
-	Timer.SetText(text);
-	Timer.Draw(rc);
-	swprintf_s(text, L"PlayerHP:%0.f", player->HP);
-	HP1.SetText(text);
-	HP1.Draw(rc);
-	swprintf_s(text, L"HP:%0.f", bullet->BulletHP);
-	HP2.SetText(text);
-	// ▼弾倉数表示
-	swprintf_s(text, L"MAGAZINE: %d", player->magazineCount);
-	MagazineUI.SetText(text);
-	MagazineUI.Draw(rc);
-
-
-	swprintf_s(text, L"SCORE: %d", score);
-	ScoreUI.SetText(text);
-	ScoreUI.Draw(rc);
-
-	///////////
-
-	swprintf_s(text, L"X:%0.1f"" Y:%0.1f"" Z:%0.1f",player->position.x, player->position.y, player->position.z);
-	model1.SetText(text);
-	model1.Draw(rc);
-	swprintf_s(text, L"AMMO: %d / %d  STOCK: %d",
-		player->MAX_BULLETS - player->shotCount,
-		player->MAX_BULLETS,
-		player->magazineCount);
-
-	MagazineUI.SetText(text);
-	MagazineUI.Draw(rc);
 }
