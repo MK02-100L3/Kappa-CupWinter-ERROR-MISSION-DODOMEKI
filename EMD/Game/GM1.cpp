@@ -11,13 +11,13 @@
 #include "ColliderGM.h"
 #include "result.h"
 #include "Stage.h"
+#include "Magazine.h"
 
 bool GM1::isPlaying = false;
 
 GM1::GM1()
-
 {
-
+	
 
 
 }
@@ -31,59 +31,45 @@ GM1::~GM1()
 bool GM1:: Start()
 
 {
-
+	//magazine = NewGO<Magazine>(0);
 	isPlaying = true;
-
-
-
 	Time = 0.0f;
-
 	score = 0;
 
 	// ▼SkyCube
 
 	if (sky == nullptr)
-
 	{
-
 		sky = NewGO<SkyCube>(0);
-
 		sky->SetType(enSkyCubeType_NightToon);
-
 		sky->SetScale(800.0f);
-
 	}
 
 
 
 	whiteCellKillCount = 0;
-
 	helTKillCount = 0;
-
-
-
 	// ▼Player
 
 	if (player == nullptr)
 
 	{
-
 		player = NewGO<Player>(0);
-
 		player->SetName("player");
-
 	}
+	// ▼Magazine表示テスト
+	magazine = NewGO<Magazine>(0);
 
-
-
+	magazine->position = Vector3(
+		player->position.x,
+		player->position.y,
+		player->position.z + 1000.0f
+	);
 	// ▼Camera
-
 	if (Camera == nullptr)
 
 	{
-
 		Camera = NewGO<PlayerCamera>(0, "camera");
-
 	}
 
 	// ▼初回生成を解禁直後に行う

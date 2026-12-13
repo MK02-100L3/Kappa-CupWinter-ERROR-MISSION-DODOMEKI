@@ -33,6 +33,7 @@
     <ClCompile Include="Dodo1.cpp" />
     <ClCompile Include="Gate.cpp" />
     <ClCompile Include="ControlTower.cpp" />
+    <ClCompile Include="Magazine.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -62,6 +63,7 @@
     <ClInclude Include="Dodo1.h" />
     <ClInclude Include="Gate.h" />
     <ClInclude Include="ControlTower.h" />
+    <ClInclude Include="Magazine.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Game.rc" />

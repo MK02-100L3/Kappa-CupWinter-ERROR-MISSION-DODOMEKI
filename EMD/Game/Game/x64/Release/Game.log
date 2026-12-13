@@ -1,14 +1,166 @@
-﻿  Player.cpp
-C:\Users\1264002\Desktop\EMD\Game\Player.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-C:\Users\1264002\Desktop\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+﻿  stdafx.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\k2Engine\graphics\light\VolumeLightBase.h(94,34): warning C4244: '=': 'int' から 'float' への変換です。データが失われる可能性があります。
+  (ソース ファイル 'stdafx.cpp' をコンパイルしています)
+      C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\k2Engine\graphics\light\VolumeLightBase.h(94,34):
+      テンプレートインスタンス化コンテキスト (最初に最も古いもの) は
+          C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\k2Engine\graphics\light\VolumePointLight.h(11,37):
+          コンパイル対象の クラス テンプレート インスタンス化 'nsK2Engine::VolumeLight<nsK2Engine::PointLight,nsK2Engine::SPointLight>' のリファレンスを確認してください
+          C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\k2Engine\graphics\light\VolumeLightBase.h(87,8):
+          クラス テンプレート メンバー関数 'void nsK2Engine::VolumeLight<nsK2Engine::PointLight,nsK2Engine::SPointLight>::PreDrawFinal(nsK2EngineLow::RenderContext &)' のコンパイル中
+  
+  ColliderGM.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\ColliderGM.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/ColliderGM.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\HelT.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/ColliderGM.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/ColliderGM.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Target.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/ColliderGM.cpp' をコンパイルしています)
+  
+  ControlTower.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\ControlTower.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\ControlTower.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/ControlTower.cpp' をコンパイルしています)
+  
+  Cube.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Cube.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/Cube.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\HelT.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/Cube.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/Cube.cpp' をコンパイルしています)
+  
+  Dodo1.cpp
+  EnemyBullet.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\EnemyBullet.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/EnemyBullet.cpp' をコンパイルしています)
+  
+  Explanation.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Explanation.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  Game.cpp
+  GameOver.cpp
+  Gate.cpp
+  GM1.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/GM1.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\HelT.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/GM1.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/GM1.cpp' をコンパイルしています)
+  
+  GM2.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/GM2.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/GM2.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\TutorialUI.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/GM2.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Target.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/GM2.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\ControlTower.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/GM2.cpp' をコンパイルしています)
+  
+  HelT.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\HelT.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\HelT.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/HelT.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/HelT.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\HelT.cpp(116,13): warning C4244: '初期化中': 'int' から 'float' への変換です。データが失われる可能性があります。
+  (ソース ファイル '/HelT.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\HelT.cpp(117,18): warning C4244: '初期化中': 'int' から 'float' への変換です。データが失われる可能性があります。
+  (ソース ファイル '/HelT.cpp' をコンパイルしています)
+  
+  Magazine.cpp
+  main.cpp
+  Player.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
   (ソース ファイル '/Player.cpp' をコンパイルしています)
   
-C:\Users\1264002\Desktop\EMD\Game\GM1.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
   (ソース ファイル '/Player.cpp' をコンパイルしています)
+  
+  PlayerBullet.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerBullet.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/PlayerBullet.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/PlayerBullet.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\HelT.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/PlayerBullet.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Target.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/PlayerBullet.cpp' をコンパイルしています)
+  
+  PlayerCamera.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerCamera.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/PlayerCamera.cpp' をコンパイルしています)
+  
+  result.cpp
+  Sight.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Sight.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/Sight.cpp' をコンパイルしています)
+  
+  Stage.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Stage.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/Stage.cpp' をコンパイルしています)
+  
+  コンパイル中...
+  system.cpp
+  Target.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Target.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Target.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/Target.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/Target.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/Target.cpp' をコンパイルしています)
+  
+  Title.cpp
+  TutorialUI.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\TutorialUI.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\TutorialUI.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/TutorialUI.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/TutorialUI.cpp' をコンパイルしています)
+  
+  WhiteCell.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\WhiteCell.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/WhiteCell.cpp' をコンパイルしています)
+  
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\WhiteCell.cpp(118,13): warning C4244: '初期化中': 'int' から 'float' への変換です。データが失われる可能性があります。
+  (ソース ファイル '/WhiteCell.cpp' をコンパイルしています)
   
   コード生成しています。
-  2 of 9090 functions (<0.1%) were compiled, the rest were copied from previous compilation.
-    0 functions were new in current compilation
-    66 functions had inline decision re-evaluated but remain unchanged
+  Previous IPDB was built with incompatible compiler, fall back to full compilation.
+  All 9550 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
   コード生成が終了しました。
-  Game.vcxproj -> C:\Users\1264002\Desktop\EMD\Game\x64\Release\Game.exe
+  Game.vcxproj -> C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Release\Game.exe

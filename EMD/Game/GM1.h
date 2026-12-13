@@ -9,6 +9,7 @@ class Sight;
 class PlayerBullet;
 class EnemyBullet;
 class Stage;
+class Magazine;
 class GM1:public IGameObject 
 
 {
@@ -31,7 +32,7 @@ public:
 	EnemyBullet* Ebullet = nullptr;
 	//Stage* stage = nullptr;
 	ModelRender modelRender;
-
+	Magazine* magazine;
 	//ポインタ達
 	
 

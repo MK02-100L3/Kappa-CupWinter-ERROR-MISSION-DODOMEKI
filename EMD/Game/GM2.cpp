@@ -13,7 +13,6 @@
 #include "Gate.h"
 #include "ControlTower.h"
 #include "GM1.h"
-
 bool GM2::isPlaying = false;
 GM2::GM2()
 {

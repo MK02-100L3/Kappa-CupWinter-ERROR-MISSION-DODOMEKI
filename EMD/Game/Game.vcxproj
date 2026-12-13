@@ -235,6 +235,7 @@
     <ClCompile Include="GM1.cpp" />
     <ClCompile Include="GM2.cpp" />
     <ClCompile Include="HelT.cpp" />
+    <ClCompile Include="Magazine.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerBullet.cpp" />
@@ -266,6 +267,7 @@
     <ClInclude Include="GM1.h" />
     <ClInclude Include="GM2.h" />
     <ClInclude Include="HelT.h" />
+    <ClInclude Include="Magazine.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerBullet.h" />
     <ClInclude Include="PlayerCamera.h" />
