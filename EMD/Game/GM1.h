@@ -32,7 +32,6 @@ public:
 	EnemyBullet* Ebullet = nullptr;
 	//Stage* stage = nullptr;
 	ModelRender modelRender;
-	Magazine* magazine;
 	//ポインタ達
 	
 
@@ -158,6 +157,7 @@ public:
 	FontRender HP1;
 	FontRender HP2;
 	FontRender model1;
+	FontRender MagazineUI;
 };
 
 

@@ -22,8 +22,24 @@ void Magazine::Update()
 
     if (player != nullptr)
     {
-        position = player->position;
-        position.z += 1000.0f;
+        // ▼Playerとの距離計算
+        Vector3 diff = position - player->position;
+
+        // ▼取得判定
+        if (diff.Length() <= pickupDistance)
+        {
+            player->AddMagazine();
+
+            DeleteGO(this);
+            return;
+        }
+
+        // ▼後方デスポーン判定（今回追加）
+        if (diff.z < -deleteDistance)
+        {
+            DeleteGO(this);
+            return;
+        }
     }
 
     model.SetPosition(position);

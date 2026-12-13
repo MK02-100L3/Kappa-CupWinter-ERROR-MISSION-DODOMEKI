@@ -70,6 +70,7 @@ void Player::Update()
 	if (inputEnabled)
 	{
 		Attack();
+		AutoReload(); // ▼今回追加
 		Move();
 		Tilet();
 	}
@@ -96,6 +97,21 @@ void Player::Update()
 	modelRender.SetPosition(position);
 	modelRender.SetRotation(modelRot);
 	modelRender.Update();
+}
+// ▼弾倉取得
+void Player::AddMagazine()
+{
+	magazineCount++;
+}
+// ▼自動リロード
+void Player::AutoReload()
+{
+	// 弾切れ且つ予備弾倉がある場合
+	if (shotCount >= MAX_BULLETS && magazineCount > 0)
+	{
+		magazineCount--;
+		shotCount = 0;
+	}
 }
 void Player::Attack()
 {

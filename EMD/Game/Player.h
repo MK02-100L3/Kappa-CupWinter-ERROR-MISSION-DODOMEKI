@@ -23,10 +23,13 @@ public:
 	Vector3 bulletPos;
 
 	int shotCount = 0;
-	static constexpr int MAX_BULLETS = 200;
+	static constexpr int MAX_BULLETS = 50;
+	// ▼予備弾倉管理
+	int magazineCount = 0;
+	void AddMagazine();
 	bool fireRequested = false;
 
-	float HP = 300.0f;
+	float HP = 5000000000000000000000.0f;
 
 	bool isHeightLimit = true;
 	bool inputEnabled = true;
@@ -40,6 +43,10 @@ public:
 
 	float accelerationPower = 1500.0f;
 	float maxForwardSpeed = 5000.0f;
+	// ▼弾倉管理（実装済み）
+
+	// ▼自動リロード（今回追加）
+	void AutoReload();
 
 	void Acceleration();
 };

@@ -57,14 +57,7 @@ bool GM1:: Start()
 		player = NewGO<Player>(0);
 		player->SetName("player");
 	}
-	// ▼Magazine表示テスト
-	magazine = NewGO<Magazine>(0);
-
-	magazine->position = Vector3(
-		player->position.x,
-		player->position.y,
-		player->position.z + 1000.0f
-	);
+	
 	// ▼Camera
 	if (Camera == nullptr)
 
@@ -131,6 +124,9 @@ bool GM1:: Start()
 	model1.SetPosition({300.0f,500.0f,0.0f });
 	model1.SetColor(g_vec4White);
 
+	// ▼弾倉数UI
+	MagazineUI.SetPosition({ 650.0f, -250.0f, 0.0f });
+	MagazineUI.SetColor(g_vec4White);
 	////////////////////
 
 	return true;
@@ -338,8 +334,22 @@ void GM1::UpdateEnemies()
 		{
 			whiteCellKillCount++;
 			score += 100;
-		}
 
+			// ▼Magazine生成
+			Magazine* item = NewGO<Magazine>(0);
+
+			// ▼撃破されたEnemyの直下
+			item->position = cell->position;
+			item->position.y -= 100.0f;
+			item->position.z += 800.0f;
+			if (item->position.z < player->position.z + 800.0f)
+			{
+				item->position.z = player->position.z + 800.0f;
+			}
+			// ▼モデルへの反映
+			item->model.SetPosition(item->position);
+			item->model.Update();
+		}
 		// ▼Cubeが削除対象を参照していたら先に解除
 		for (int j = 0; j < CUBE_MAX; j++)
 		{
@@ -358,6 +368,7 @@ void GM1::UpdateEnemies()
 	for (int i = 0; i < HEL_T_MAX; i++)
 	{
 		HelT* enemy = helTs[i];
+
 		if (enemy == nullptr)
 		{
 			continue;
@@ -365,17 +376,38 @@ void GM1::UpdateEnemies()
 
 		const bool isKilled = (enemy->HP <= 0.0f);
 		const bool isPassed = (enemy->position.z < deleteZ);
+
 		if (!isKilled && !isPassed)
 		{
 			continue;
 		}
 
+		// ▼撃破時のみ加点・弾倉生成
 		if (isKilled)
 		{
 			helTKillCount++;
 			score += 300;
+
+			// ▼弾倉生成
+			Magazine* item = NewGO<Magazine>(0);
+
+			// ▼生成座標
+			item->position = enemy->position;
+			item->position.y -= 100.0f;
+			item->position.z += 800.0f;
+
+			// ▼Playerの前方への補正
+			if (item->position.z < player->position.z + 800.0f)
+			{
+				item->position.z = player->position.z + 800.0f;
+			}
+
+			// ▼モデルに座標を反映
+			item->model.SetPosition(item->position);
+			item->model.Update();
 		}
 
+		// ▼Cubeの参照解除
 		for (int j = 0; j < CUBE_MAX; j++)
 		{
 			if (cubes[j] != nullptr && cubes[j]->helT == enemy)
@@ -385,6 +417,7 @@ void GM1::UpdateEnemies()
 			}
 		}
 
+		// ▼Enemy削除
 		DeleteGO(enemy);
 		helTs[i] = nullptr;
 	}
@@ -575,37 +608,33 @@ void GM1::Render(RenderContext& rc)
 	wchar_t text[400];
 
 	swprintf_s(text, L"Time: %.1f", Time);
-
 	Timer.SetText(text);
-
 	Timer.Draw(rc);
-
 	swprintf_s(text, L"PlayerHP:%0.f", player->HP);
-
 	HP1.SetText(text);
-
 	HP1.Draw(rc);
-
 	swprintf_s(text, L"HP:%0.f", bullet->BulletHP);
-
 	HP2.SetText(text);
-
+	// ▼弾倉数表示
+	swprintf_s(text, L"MAGAZINE: %d", player->magazineCount);
+	MagazineUI.SetText(text);
+	MagazineUI.Draw(rc);
 
 
 	swprintf_s(text, L"SCORE: %d", score);
-
 	ScoreUI.SetText(text);
-
 	ScoreUI.Draw(rc);
-
-
 
 	///////////
 
 	swprintf_s(text, L"X:%0.1f"" Y:%0.1f"" Z:%0.1f",player->position.x, player->position.y, player->position.z);
-
 	model1.SetText(text);
-
 	model1.Draw(rc);
+	swprintf_s(text, L"AMMO: %d / %d  STOCK: %d",
+		player->MAX_BULLETS - player->shotCount,
+		player->MAX_BULLETS,
+		player->magazineCount);
 
+	MagazineUI.SetText(text);
+	MagazineUI.Draw(rc);
 }
