@@ -27,7 +27,11 @@ public:
 	bool isIntroComplete = false;
 	float moveProgress = 0.0f;
 	// ▼描画素材
-	SpriteRender chara1;
+	// ▼表情差分
+	static constexpr int EXPRESSION_MAX = 6;
+	SpriteRender expressions[EXPRESSION_MAX];
+	int expressionIndex = 0;
+	void SetExpression(int index);
 	SpriteRender window1;
 	FontRender nameFont;
 	FontRender messageFont;

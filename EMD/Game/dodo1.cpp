@@ -21,7 +21,9 @@ namespace
 		L"Now, let's begin your training!",
 
 	};
-	constexpr int MESSAGE_MAX = sizeof(MESSAGES) / sizeof(MESSAGES[0]);const wchar_t* const TRAINING_MESSAGES[] =
+	constexpr int MESSAGE_MAX = sizeof(MESSAGES) / sizeof(MESSAGES[0]);
+
+	const wchar_t* const TRAINING_MESSAGES[] =
 	{
 		L"Use the left stick to move.",          // 0
 		L"Use the right stick to aim.",          // 1
@@ -43,6 +45,40 @@ namespace
 
 	constexpr int EMERGENCY_MESSAGE_MAX =sizeof(EMERGENCY_MESSAGES) /sizeof(EMERGENCY_MESSAGES[0]);
 
+	// ▼DDSの並びと表情IDを対応させる
+	enum Expression
+	{
+		Normal, Joy, Angry, Sad, Fun, Surprise
+	};
+
+	const char* const EXPRESSION_PATHS[] =
+	{
+		"Assets/Sprite/chra1.dds",
+		"Assets/Sprite/chra2.dds",
+		"Assets/Sprite/chra3.dds",
+		"Assets/Sprite/chra4.dds",
+		"Assets/Sprite/chra5.dds",
+		"Assets/Sprite/chra6.dds"
+	};
+
+	constexpr int INTRO_EXPRESSIONS[] =
+	{
+		Fun, Normal, Normal, Fun
+	};
+
+	constexpr int TRAINING_EXPRESSIONS[] =
+	{
+		Normal, Normal, Normal, Joy, Fun, Joy
+	};
+
+	constexpr int EMERGENCY_EXPRESSIONS[] =
+	{
+		Surprise, Angry, Angry, Sad, Angry, Surprise
+	};
+
+	static_assert(sizeof(INTRO_EXPRESSIONS) / sizeof(INTRO_EXPRESSIONS[0]) == MESSAGE_MAX, "Intro expression count mismatch");
+	static_assert(sizeof(TRAINING_EXPRESSIONS) / sizeof(TRAINING_EXPRESSIONS[0]) == TRAINING_MESSAGE_MAX, "Training expression count mismatch");
+	static_assert(sizeof(EMERGENCY_EXPRESSIONS) / sizeof(EMERGENCY_EXPRESSIONS[0]) == EMERGENCY_MESSAGE_MAX, "Emergency expression count mismatch");
 }
 Dodo1::Dodo1()
 {
@@ -54,10 +90,15 @@ Dodo1::~Dodo1()
 }
 bool Dodo1::Start()
 {
-	chara1.Init("Assets/Sprite/chra1.dds", 512, 512);
-
-	chara1.SetPosition(CHRA_POSITION);
-	chara1.SetScale(Vector3(1.5f, 1.5f, 1.5f));
+	// ▼全表情を初回に読み込む
+	static_assert(sizeof(EXPRESSION_PATHS) / sizeof(EXPRESSION_PATHS[0]) == EXPRESSION_MAX, "Expression path count mismatch");
+	for (int i = 0; i < EXPRESSION_MAX; i++)
+	{
+		expressions[i].Init(EXPRESSION_PATHS[i], 512, 512);
+		expressions[i].SetPosition(CHRA_POSITION);
+		expressions[i].SetScale(Vector3(1.5f, 1.5f, 1.5f));
+		expressions[i].Update();
+	}
 
 	window1.Init("Assets/Sprite/Windw1.dds", 1792, 512);
 	window1.SetPosition(WINDOW_POSITION);
@@ -71,6 +112,8 @@ bool Dodo1::Start()
 	// ▼メッセージの初期状態
 	messageIndex = 0;
 	trainingMessageIndex = -1;
+	emergencyMessageIndex = -1;
+	moveProgress = 0.0f;
 	isMessageVisible = true;
 	isIntroComplete = false;
 
@@ -78,9 +121,20 @@ bool Dodo1::Start()
 	messageFont.SetPosition(MESSAGE_POSITION);
 	messageFont.SetColor(g_vec4White);
 	messageFont.SetText(MESSAGES[messageIndex]);
+	SetExpression(INTRO_EXPRESSIONS[messageIndex]);
 	return true;
 
 }
+// ▼現在描画する表情を変更
+void Dodo1::SetExpression(int index)
+{
+	if (index < 0 || index >= EXPRESSION_MAX)
+	{
+		return;
+	}
+	expressionIndex = index;
+}
+
 void Dodo1::TrainingMessage(int nextIndex)
 {
 	// ▼配列の範囲外防止
@@ -100,6 +154,7 @@ void Dodo1::TrainingMessage(int nextIndex)
 
 	messageFont.SetText(
 		TRAINING_MESSAGES[trainingMessageIndex]);
+	SetExpression(TRAINING_EXPRESSIONS[trainingMessageIndex]);
 
 	isMessageVisible = true;
 }
@@ -122,6 +177,7 @@ void Dodo1::EmergencyMessage(int nextIndex)
 
 	messageFont.SetText(
 		EMERGENCY_MESSAGES[emergencyMessageIndex]);
+	SetExpression(EMERGENCY_EXPRESSIONS[emergencyMessageIndex]);
 
 	isMessageVisible = true;
 }
@@ -145,6 +201,7 @@ void Dodo1::Update()
 		}
 
 		messageFont.SetText(MESSAGES[messageIndex]);
+		SetExpression(INTRO_EXPRESSIONS[messageIndex]);
 	}
 	// ▼訓練開始時のキャラクター移動
 	if (trainingMessageIndex >= 0 &&
@@ -164,14 +221,18 @@ void Dodo1::Update()
 		// ▼座標の補間
 		Vector3 pos = CHRA_POSITION +(TRAINING_POSITION - CHRA_POSITION) * t;
 
-		chara1.SetPosition(pos);
-
-		// ▼等倍から75%まで縮小
+		// ▼既存の縮小率を維持
 		float scale = 1.0f - 0.25f * t;
 
-		chara1.SetScale(Vector3(scale, scale, 1.0f));
+		// ▼表情が変わっても座標・サイズを維持
+		for (int i = 0; i < EXPRESSION_MAX; i++)
+		{
+			expressions[i].SetPosition(pos);
+			expressions[i].SetScale(Vector3(scale, scale, 1.0f));
+			expressions[i].Update();
+		}
 	}
-	chara1.Update();
+	expressions[expressionIndex].Update();
 	window1.Update();
 }
 void Dodo1::Render(RenderContext& rc)
@@ -181,7 +242,8 @@ void Dodo1::Render(RenderContext& rc)
 		return;
 	}
 
-	chara1.Draw(rc);
+	// ▼選択中の表情だけ描画
+	expressions[expressionIndex].Draw(rc);
 	window1.Draw(rc);
 
 	nameFont.Draw(rc);
