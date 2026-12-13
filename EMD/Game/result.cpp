@@ -1,7 +1,6 @@
 #include "stdafx.h"
 #include "result.h"
 #include "Title.h"
-
 void result::Initialize(
     bool clear,
     float time,
@@ -16,6 +15,21 @@ void result::Initialize(
 
     whiteCellKills = whiteCount;
     helTKills = helCount;
+
+    // ▼表示用スコアの初期化
+    displayScore = 0.0f;
+    isScoreCountEnd = false;
+    // ▼生存時間の初期化
+    displayTime = 0.0f;
+    isTimeCountEnd = false;
+    // ▼生存ボーナス初期化
+    survivalBonus = 0.0f;
+    displayBonus = 0.0f;
+    isBonusCountEnd = false;
+    // ▼総合スコア初期化
+    finalScore = 0;
+    displayFinalScore = 0.0f;
+    isFinalScoreCountEnd = false;
 }
 
 bool result::Start()
@@ -33,56 +47,149 @@ bool result::Start()
     Kill2.SetColor(g_vec4White);
 
     Score.SetPosition({ 0.0f, -150.0f, 0.0f });
-    Score.SetColor(g_vec4Yellow);
+    Score.SetColor(g_vec4White);
 
-    ReturnText.SetPosition({ 0.0f, -350.0f, 0.0f });
-    ReturnText.SetColor(g_vec4White);
-    ReturnText.SetText(L"B : TITLE");
+   // ReturnText.SetPosition({ 0.0f, -350.0f, 0.0f });
+    //ReturnText.SetColor(g_vec4White);
+    //ReturnText.SetText(L"B : TITLE");
+    // ▼生存ボーナスUI
+    Bonus.SetPosition({ 0.0f, -250.0f, 0.0f });
+    Bonus.SetColor(g_vec4White);
+    // ▼総合スコアUI
+    FinalScore.SetPosition({ 0.0f, -350.0f, 0.0f });
+    FinalScore.SetColor(g_vec4White);
 
     return true;
 }
-
 void result::Update()
 {
-    if (g_pad[0]->IsTrigger(enButtonB))
+    // ▼単純スコア集計
+    if (!isScoreCountEnd)
     {
-        NewGO<Title>(0);
-
-        DeleteGO(this);
-        return;
+        CountScore();
+    }
+    // ▼生存ボーナス集計
+    else if (!isBonusCountEnd)
+    {
+        CountBonus();
+    }
+    // ▼総合スコア集計
+    else if (!isFinalScoreCountEnd)
+    {
+        CountFinalScore();
     }
 }
+void result::CountScore()
+{
+    if (totalScore > displayScore)
+    {
+        displayScore += 0.25f;
+    }
 
+    if (displayScore >= totalScore)
+    {
+        displayScore = static_cast<float>(totalScore);
+        isScoreCountEnd = true;
+        Score.SetColor(g_vec4Yellow);
+    }
+}
+void result::CountTime()
+{
+    // ▼生存時間のカウントアップ
+    if (gameTime > displayTime)
+    {
+        displayTime += 0.2f;
+    }
+
+    // ▼生存時間確定
+    if (displayTime >= gameTime)
+    {
+        displayTime = gameTime;
+        isTimeCountEnd = true;
+        Timer.SetColor(g_vec4Yellow);
+    }
+}
+void result::CountFinalScore()
+{
+    // ▼総合スコアの算出
+    finalScore = static_cast<int>(
+        totalScore * survivalBonus);
+
+    // ▼カウントアップ
+    if (finalScore > displayFinalScore)
+    {
+        //displayFinalScore += finalCountSpeed;
+        displayFinalScore += 0.25f;
+    }
+
+    // ▼総合スコア確定
+    if (displayFinalScore >= finalScore)
+    {
+        displayFinalScore = static_cast<float>(finalScore);
+
+        FinalScore.SetColor(g_vec4Yellow);
+
+        // ▼フラグ③ ON
+        isFinalScoreCountEnd = true;
+    }
+}
+void result::CountBonus()
+{
+    bonusCount++;
+    survivalBonus = gameTime / 30.0f;
+
+    if (survivalBonus > displayBonus)
+    {
+        displayBonus += 0.005f;
+    }
+
+    if (displayBonus >= survivalBonus)
+    {
+        displayBonus = survivalBonus;
+        isBonusCountEnd = true;
+        Bonus.SetColor(g_vec4Yellow);
+    }
+}
 void result::Render(RenderContext& rc)
 {
     wchar_t text[128];
 
-    if (isClear)
-    {
-        ResultText.SetText(L"GAME CLEAR");
-    }
-    else
-    {
-        ResultText.SetText(L"GAME OVER");
-    }
-
-    ResultText.Draw(rc);
-
+    // ▼生存時間（カウントアップなし）
     swprintf_s(text, L"TIME : %.1f", gameTime);
     Timer.SetText(text);
     Timer.Draw(rc);
 
+    // ▼白血球撃破数
     swprintf_s(text, L"WHITE CELL : %d", whiteCellKills);
     Kill1.SetText(text);
     Kill1.Draw(rc);
 
+    // ▼ヘルT撃破数
     swprintf_s(text, L"HEL-T : %d", helTKills);
     Kill2.SetText(text);
     Kill2.Draw(rc);
 
-    swprintf_s(text, L"SCORE : %d", totalScore);
+    // ▼単純スコア
+    swprintf_s(text, L"SCORE : %d",
+        static_cast<int>(displayScore));
+
     Score.SetText(text);
     Score.Draw(rc);
 
-    ReturnText.Draw(rc);
+    // ▼フラグ① ON：生存ボーナス表示
+    if (isScoreCountEnd)
+    {
+        swprintf_s(text, L"BONUS : x%.2f",
+            displayBonus);
+
+        Bonus.SetText(text);
+        Bonus.Draw(rc);
+    }
+
+    // ▼フラグ② ON：総合スコア表示
+    if (isBonusCountEnd)
+    {
+        FinalScore.SetText(L"TOTAL SCORE : 123");
+        FinalScore.Draw(rc);
+    }
 }
