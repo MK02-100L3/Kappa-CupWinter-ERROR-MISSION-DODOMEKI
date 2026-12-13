@@ -64,6 +64,9 @@
     <ClInclude Include="Gate.h" />
     <ClInclude Include="ControlTower.h" />
     <ClInclude Include="Magazine.h" />
+    <ClInclude Include="PlayerSprite.h" />
+    <ClInclude Include="WhiteCellSprite.h" />
+    <ClInclude Include="HelTSprite.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Game.rc" />

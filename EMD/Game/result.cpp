@@ -60,6 +60,15 @@ bool result::Start()
     FinalScore.SetColor(g_vec4White);
 
     return true;
+    // ▼FontRender初期文字列
+    ResultText.SetText(L"GAME OVER");
+    Timer.SetText(L"TIME : 0.0");
+    Kill1.SetText(L"WHITE CELL : 0");
+    Kill2.SetText(L"HEL-T : 0");
+    Score.SetText(L"SCORE : 0");
+    Bonus.SetText(L"BONUS : x0.00");
+    FinalScore.SetText(L"TOTAL SCORE : 123");
+    ReturnText.SetText(L"B : TITLE");
 }
 void result::Update()
 {
@@ -186,10 +195,15 @@ void result::Render(RenderContext& rc)
         Bonus.Draw(rc);
     }
 
-    // ▼フラグ② ON：総合スコア表示
+    //// ▼フラグ② ON：総合スコア表示
+    //if (isBonusCountEnd)
+    //{
+    //    FinalScore.SetText(L"TOTAL SCORE : 123");
+    //    FinalScore.Draw(rc);
+    //}
     if (isBonusCountEnd)
     {
-        FinalScore.SetText(L"TOTAL SCORE : 123");
-        FinalScore.Draw(rc);
+        FinalScore.SetText(L"123");
+       // FinalScore.Draw(rc);
     }
 }

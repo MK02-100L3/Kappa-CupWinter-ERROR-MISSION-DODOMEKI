@@ -235,9 +235,11 @@
     <ClCompile Include="GM1.cpp" />
     <ClCompile Include="GM2.cpp" />
     <ClCompile Include="HelT.cpp" />
+    <ClCompile Include="HelTSprite.cpp" />
     <ClCompile Include="Magazine.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerSprite.cpp" />
     <ClCompile Include="PlayerBullet.cpp" />
     <ClCompile Include="PlayerCamera.cpp" />
     <ClCompile Include="result.cpp" />
@@ -253,6 +255,7 @@
     <ClCompile Include="Title.cpp" />
     <ClCompile Include="TutorialUI.cpp" />
     <ClCompile Include="WhiteCell.cpp" />
+    <ClCompile Include="WhiteCellSprite.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ColliderGM.h" />
@@ -267,10 +270,12 @@
     <ClInclude Include="GM1.h" />
     <ClInclude Include="GM2.h" />
     <ClInclude Include="HelT.h" />
+    <ClInclude Include="HelTSprite.h" />
     <ClInclude Include="Magazine.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerBullet.h" />
     <ClInclude Include="PlayerCamera.h" />
+    <ClInclude Include="PlayerSprite.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="result.h" />
     <ClInclude Include="Sight.h" />
@@ -281,6 +286,7 @@
     <ClInclude Include="Title.h" />
     <ClInclude Include="TutorialUI.h" />
     <ClInclude Include="WhiteCell.h" />
+    <ClInclude Include="WhiteCellSprite.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Game.rc" />
