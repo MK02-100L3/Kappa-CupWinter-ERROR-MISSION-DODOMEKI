@@ -4,11 +4,19 @@
 #include "WhiteCellSprite.h"
 #include "HelTSprite.h"
 #include "GM2.h"
+#include "sound/SoundSource.h"
 bool Title::Start()
 {
     title.Init("Assets/Sprite/Title.dds", 2560, 1440);
     title.SetScale(Vector3(0.8f, 0.8f, 0.8f));
     title.SetPosition(Vector3(0.0f, 0.0f, 0.0f));
+    // ▼タイトルBGM
+    g_soundEngine->ResistWaveFileBank(0, "Assets/sound/Title.wav");
+
+    bgm = NewGO<SoundSource>(0);
+    bgm->Init(0);
+    bgm->Play(true);
+   // bgm->Play(true);
 
     player = NewGO<PlayerSprite>(0);
 
@@ -41,6 +49,13 @@ void Title::Update()
 {
     if (g_pad[0]->IsTrigger(enButtonA))
     {
+        // ▼タイトルBGMを終了
+        if (bgm != nullptr)
+        {
+            DeleteGO(bgm);
+            bgm = nullptr;
+        }
+
         // ▼タイトル専用白血球を削除
         for (int i = 0; i < WhiteCellCount; i++)
         {
@@ -73,7 +88,6 @@ void Title::Update()
         return;
     }
 }
-
 void Title::Render(RenderContext& rc)
 {
     // ====================

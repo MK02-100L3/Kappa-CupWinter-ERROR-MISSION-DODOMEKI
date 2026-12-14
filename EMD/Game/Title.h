@@ -1,5 +1,5 @@
 ﻿#pragma once
-
+#include "sound/SoundSource.h"
 class PlayerSprite;
 class HelTSprite;
 class WhiteCellSprite;
@@ -22,4 +22,6 @@ private:
 
     static constexpr int WhiteCellCount = 3;
     WhiteCellSprite* whiteCell[WhiteCellCount] = {};
+    SoundSource* bgm = nullptr;
+    bool BGM;
 };

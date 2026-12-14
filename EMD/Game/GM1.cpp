@@ -44,7 +44,16 @@ bool GM1::Start()
 	isPlaying = true;
 	Time = 0.0f;
 	score = 0;
+	// ▼本編BGM登録（初回のみ）
+	static bool isSoundRegistered = false;
 
+	if (!isSoundRegistered)
+	{
+		g_soundEngine->ResistWaveFileBank(
+			1, "Assets/Sound/GM1.wav");
+
+		isSoundRegistered = true;
+	}
 	// ▼SkyCube
 
 	if (sky == nullptr)
@@ -162,12 +171,19 @@ bool GM1::Start()
 
 void GM1::Update()
 {
-	// ▼転送中は時間も生成処理も停止
+	// ▼転送中はゲーム進行停止
 	if (!isPlaying || isWaitingTransfer || player == nullptr)
 	{
 		return;
 	}
 
+	// ▼本編開始時に一度だけBGM再生
+	if (bgm == nullptr)
+	{
+		bgm = NewGO<SoundSource>(0);
+		bgm->Init(1);
+		bgm->Play(true);
+	}
 	if (sky != nullptr)
 	{
 		sky->SetPosition(g_camera3D->GetPosition());
@@ -585,7 +601,12 @@ void GM1::UpdateCubes()
 void GM1::Finish(bool isClear)
 {
 	isPlaying = false;
-
+	// ▼本編BGM停止
+	if (bgm != nullptr)
+	{
+		DeleteGO(bgm);
+		bgm = nullptr;
+	}
 	// ▼リザルト生成
 
 	result* resultScene = NewGO<result>(0);

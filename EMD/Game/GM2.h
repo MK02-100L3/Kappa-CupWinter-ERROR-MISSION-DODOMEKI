@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "ColliderGM.h"
+#include "sound/SoundSource.h"
 
 class Player;
 class Stage;
@@ -86,6 +87,10 @@ public:
 	Gate* gate = nullptr;
 	GM1* gm1 = nullptr;
 	ColliderGM colliderGM;
+
+	// ▼音源管理
+	SoundSource* bgm = nullptr;
+	SoundSource* errorSound = nullptr;
 
 	// ==================================================
 	// Stage管理

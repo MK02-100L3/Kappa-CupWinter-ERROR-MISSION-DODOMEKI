@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "ColliderGM.h"
-
+#include "sound/SoundSource.h"
 class Player;
 class PlayerCamera;
 class Cube;
@@ -49,7 +49,8 @@ public:
 	EnemyBullet* Ebullet = nullptr;
 	//Stage* stage = nullptr;
 	ModelRender modelRender;
-
+	// ▼本編BGM
+	SoundSource* bgm = nullptr;
 	// ==================================================
 	// Stage管理
 	// ==================================================

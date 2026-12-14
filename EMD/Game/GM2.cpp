@@ -13,6 +13,8 @@
 #include "Gate.h"
 #include "ControlTower.h"
 #include "GM1.h"
+#include "sound/SoundEngine.h"
+#include "sound/SoundSource.h"
 bool GM2::isPlaying = false;
 namespace
 {
@@ -42,6 +44,20 @@ bool GM2::Start()
 	GM2::isPlaying = true;
 
 	Time = 0.0f;
+
+	// ▼音源登録（ゲームループ中は初回のみ）
+	static bool isSoundRegistered = false;
+	if (!isSoundRegistered)
+	{
+		g_soundEngine->ResistWaveFileBank(2, "Assets/Sound/GM2.wav");
+		g_soundEngine->ResistWaveFileBank(3, "Assets/Sound/error.wav");
+		isSoundRegistered = true;
+	}
+
+	// ▼チュートリアルBGM再生
+	bgm = NewGO<SoundSource>(0);
+	bgm->Init(2);
+	bgm->Play(true);
 	sky = NewGO<SkyCube>(0);
 	sky->SetType(enSkyCubeType_NightToon);
 	sky->SetScale(400.0f);
@@ -348,7 +364,19 @@ void GM2::Update()
 			{
 				control = NewGO<ControlTower>(0);
 
-				state = TutorialState::Error; // 追加
+				state = TutorialState::Error;
+
+				// ▼チュートリアルBGM停止
+				if (bgm != nullptr)
+				{
+					DeleteGO(bgm);
+					bgm = nullptr;
+				}
+
+				// ▼緊急警報音をループ再生
+				errorSound = NewGO<SoundSource>(0);
+				errorSound->Init(3);
+				errorSound->Play(true);
 			}
 		}
 	}
@@ -823,6 +851,13 @@ void GM2::TransferToGM1()
 	{
 		DeleteGO(dodo1);
 		dodo1 = nullptr;
+	}
+
+	// ▼緊急警報音停止
+	if (errorSound != nullptr)
+	{
+		DeleteGO(errorSound);
+		errorSound = nullptr;
 	}
 
 	// ▼本編開始
