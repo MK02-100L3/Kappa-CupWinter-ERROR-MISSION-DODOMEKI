@@ -1,53 +1,6 @@
-﻿  Dodo1.cpp
-  GM2.cpp
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Player.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/GM2.cpp' をコンパイルしています)
+﻿  result.cpp
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\result.cpp(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\result.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
+  (ソース ファイル '/result.cpp' をコンパイルしています)
   
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\PlayerBullet.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/GM2.cpp' をコンパイルしています)
-  
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\TutorialUI.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/GM2.cpp' をコンパイルしています)
-  
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\Target.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/GM2.cpp' をコンパイルしています)
-  
-C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\ControlTower.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル '/GM2.cpp' をコンパイルしています)
-  
-  コードを生成中...
-k2Engine.lib(Effekseer.Effect.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.Effect.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.EffectNode.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.EffectNode.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.EffectNodeModel.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.EffectNodeModel.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.EffectNodeRing.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.EffectNodeRing.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.EffectNodeSprite.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.EffectNodeSprite.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.EffectNodeTrack.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.EffectNodeTrack.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.Instance.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.Instance.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.InstanceChunk.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.InstanceChunk.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.InstanceGlobal.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.InstanceGlobal.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.InternalScript.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.InternalScript.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.Manager.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.Manager.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.ResourceManager.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.ResourceManager.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.CompiledMaterial.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.CompiledMaterial.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Easing.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Easing.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Effekseer.Parameters.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Effekseer.Parameters.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Utils.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Utils.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(CurlNoise.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(CurlNoise.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(ForceFields.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(ForceFields.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(ProceduralModelGenerator.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(ProceduralModelGenerator.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Model.obj) : warning LNK4099: PDB 'Effekseer.pdb' が 'k2Engine.lib(Model.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Effekseer.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(EffekseerRenderer.CommonUtils.obj) : warning LNK4099: PDB 'EffekseerRendererDX12.pdb' が 'k2Engine.lib(EffekseerRenderer.CommonUtils.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\EffekseerRendererDX12.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(TextureLoader.obj) : warning LNK4099: PDB 'EffekseerRendererDX12.pdb' が 'k2Engine.lib(TextureLoader.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\EffekseerRendererDX12.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(Common.obj) : warning LNK4099: PDB 'EffekseerRendererDX12.pdb' が 'k2Engine.lib(Common.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\EffekseerRendererDX12.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(EffekseerRendererLLGI.MaterialLoader.obj) : warning LNK4099: PDB 'EffekseerRendererDX12.pdb' が 'k2Engine.lib(EffekseerRendererLLGI.MaterialLoader.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\EffekseerRendererDX12.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(EffekseerRendererLLGI.ModelRenderer.obj) : warning LNK4099: PDB 'EffekseerRendererDX12.pdb' が 'k2Engine.lib(EffekseerRendererLLGI.ModelRenderer.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\EffekseerRendererDX12.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(EffekseerRendererLLGI.RenderState.obj) : warning LNK4099: PDB 'EffekseerRendererDX12.pdb' が 'k2Engine.lib(EffekseerRendererLLGI.RenderState.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\EffekseerRendererDX12.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(EffekseerRendererLLGI.Renderer.obj) : warning LNK4099: PDB 'EffekseerRendererDX12.pdb' が 'k2Engine.lib(EffekseerRendererLLGI.Renderer.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\EffekseerRendererDX12.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(GraphicsDevice.obj) : warning LNK4099: PDB 'EffekseerRendererDX12.pdb' が 'k2Engine.lib(GraphicsDevice.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\EffekseerRendererDX12.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(LLGI.CommandList.obj) : warning LNK4099: PDB 'LLGI.pdb' が 'k2Engine.lib(LLGI.CommandList.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\LLGI.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(LLGI.CommandListDX12.obj) : warning LNK4099: PDB 'LLGI.pdb' が 'k2Engine.lib(LLGI.CommandListDX12.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\LLGI.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(LLGI.DescriptorHeapDX12.obj) : warning LNK4099: PDB 'LLGI.pdb' が 'k2Engine.lib(LLGI.DescriptorHeapDX12.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\LLGI.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(LLGI.GraphicsDX12.obj) : warning LNK4099: PDB 'LLGI.pdb' が 'k2Engine.lib(LLGI.GraphicsDX12.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\LLGI.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(LLGI.PipelineStateDX12.obj) : warning LNK4099: PDB 'LLGI.pdb' が 'k2Engine.lib(LLGI.PipelineStateDX12.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\LLGI.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
-k2Engine.lib(LLGI.RenderPassDX12.obj) : warning LNK4099: PDB 'LLGI.pdb' が 'k2Engine.lib(LLGI.RenderPassDX12.obj)' で、または 'C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\LLGI.pdb' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。
   Game.vcxproj -> C:\Users\1264002\Desktop\Kappa-CupWinter-ERROR-MISSION-DODOMEKI\EMD\Game\x64\Debug\Game.exe

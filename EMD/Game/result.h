@@ -37,8 +37,8 @@ public:
     void CountScore();
     float time;
     // ▼生存ボーナス集計
-    float survivalBonus = 0.0f;
-    float displayBonus = 0.0f;
+    float survivalBonus = 1.0f;
+    float displayBonus = 1.0f;
     float bonusCountSpeed = 0.005f;
 
     bool isBonusCountEnd = false;

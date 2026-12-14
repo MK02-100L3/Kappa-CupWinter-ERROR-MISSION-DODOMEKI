@@ -23,11 +23,11 @@ void result::Initialize(
     displayTime = 0.0f;
     isTimeCountEnd = false;
     // ▼生存ボーナス初期化
-    survivalBonus = 0.0f;
-    displayBonus = 0.0f;
+    survivalBonus = 1.0f + gameTime / 30.0f;
+    displayBonus = 1.0f;
     isBonusCountEnd = false;
     // ▼総合スコア初期化
-    finalScore = 0;
+    finalScore = static_cast<int>(totalScore * survivalBonus);
     displayFinalScore = 0.0f;
     isFinalScoreCountEnd = false;
 }
@@ -59,16 +59,17 @@ bool result::Start()
     FinalScore.SetPosition({ 0.0f, -350.0f, 0.0f });
     FinalScore.SetColor(g_vec4White);
 
-    return true;
     // ▼FontRender初期文字列
     ResultText.SetText(L"GAME OVER");
     Timer.SetText(L"TIME : 0.0");
     Kill1.SetText(L"WHITE CELL : 0");
     Kill2.SetText(L"HEL-T : 0");
     Score.SetText(L"SCORE : 0");
-    Bonus.SetText(L"BONUS : x0.00");
-    FinalScore.SetText(L"TOTAL SCORE : 123");
+    Bonus.SetText(L"BONUS : x1.00");
+    FinalScore.SetText(L"TOTAL SCORE : 0");
     ReturnText.SetText(L"B : TITLE");
+
+    return true;
 }
 void result::Update()
 {
@@ -92,7 +93,7 @@ void result::CountScore()
 {
     if (totalScore > displayScore)
     {
-        displayScore += 0.25f;
+        displayScore += static_cast<float>(totalScore) / 60.0f;
     }
 
     if (displayScore >= totalScore)
@@ -120,36 +121,30 @@ void result::CountTime()
 }
 void result::CountFinalScore()
 {
-    // ▼総合スコアの算出
+    // ▼確定したスコアとボーナスから算出
     finalScore = static_cast<int>(
         totalScore * survivalBonus);
 
     // ▼カウントアップ
     if (finalScore > displayFinalScore)
     {
-        //displayFinalScore += finalCountSpeed;
-        displayFinalScore += 0.25f;
+        displayFinalScore +=
+            static_cast<float>(finalScore) / 60.0f;
     }
 
     // ▼総合スコア確定
     if (displayFinalScore >= finalScore)
     {
         displayFinalScore = static_cast<float>(finalScore);
-
         FinalScore.SetColor(g_vec4Yellow);
-
-        // ▼フラグ③ ON
         isFinalScoreCountEnd = true;
     }
 }
 void result::CountBonus()
 {
-    bonusCount++;
-    survivalBonus = gameTime / 30.0f;
-
     if (survivalBonus > displayBonus)
     {
-        displayBonus += 0.005f;
+        displayBonus += (survivalBonus - 1.0f) / 60.0f;
     }
 
     if (displayBonus >= survivalBonus)
@@ -161,7 +156,7 @@ void result::CountBonus()
 }
 void result::Render(RenderContext& rc)
 {
-    wchar_t text[128];
+    wchar_t text[128] = L"\0";
 
     // ▼生存時間（カウントアップなし）
     swprintf_s(text, L"TIME : %.1f", gameTime);
@@ -195,15 +190,20 @@ void result::Render(RenderContext& rc)
         Bonus.Draw(rc);
     }
 
-    //// ▼フラグ② ON：総合スコア表示
+    // ▼フラグ② ON：総合スコア表示
     //if (isBonusCountEnd)
     //{
-    //    FinalScore.SetText(L"TOTAL SCORE : 123");
+    //    swprintf_s(text, L"TOTAL SCORE : %d",
+    //        static_cast<int>(displayFinalScore));
+    //    FinalScore.SetText(text);
     //    FinalScore.Draw(rc);
     //}
+    // ▼総合スコア表示（動作確認用）
     if (isBonusCountEnd)
     {
-        FinalScore.SetText(L"123");
-       // FinalScore.Draw(rc);
+        swprintf_s(text, L"TOTAL SCORE : %d", finalScore);
+
+        FinalScore.SetText(text);
+        FinalScore.Draw(rc);
     }
 }
