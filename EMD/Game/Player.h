@@ -29,7 +29,7 @@ public:
 	void AddMagazine();
 	bool fireRequested = false;
 
-	float HP = 500.0f;
+	float HP = 1000.0f;
 
 	bool isHeightLimit = true;
 	bool inputEnabled = true;
