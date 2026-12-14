@@ -21,12 +21,12 @@ public:
 	ModelRender modelRender;
 
 	Player* player = nullptr;
-	EnemyBullet* Bullet;
+	EnemyBullet* Bullet = nullptr;
 	bool isMove = false;
 	//bool hasTestShot = false;
-	float moved;
+	float moved=0.0f;
 	Vector3 displacement = Vector3(0.0f, 0.0f, 0.0f);
-	int C;
+	int C = 1;
 	BoxCollider boxCollider;
 	RigidBody rigidBody;
 

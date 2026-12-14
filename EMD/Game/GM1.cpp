@@ -657,6 +657,27 @@ void GM1::Finish(bool isClear)
 		}
 	}
 
+	// ▼本編ステージをすべて削除
+	for (int i = 0; i < STAGE_MAX; i++)
+	{
+		if (stages[i] != nullptr)
+		{
+			DeleteGO(stages[i]);
+			stages[i] = nullptr;
+		}
+	}
+
+	// ▼チュートリアルから引き継いだSkyCubeも削除
+	if (sky != nullptr)
+	{
+		DeleteGO(sky);
+		sky = nullptr;
+	}
+
+	// ▼弾は各Bullet::Update()でゲーム終了を検出して自動削除
+	bullet = nullptr;
+	Ebullet = nullptr;
+
 	if (sight != nullptr)
 	{
 		DeleteGO(sight);

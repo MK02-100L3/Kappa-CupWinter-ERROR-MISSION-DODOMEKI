@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "result.h"
 #include "Title.h"
 void result::Initialize(
@@ -49,9 +49,10 @@ bool result::Start()
     Score.SetPosition({ 0.0f, -150.0f, 0.0f });
     Score.SetColor(g_vec4White);
 
-   // ReturnText.SetPosition({ 0.0f, -350.0f, 0.0f });
-    //ReturnText.SetColor(g_vec4White);
-    //ReturnText.SetText(L"B : TITLE");
+    // ▼タイトル復帰案内
+    ReturnText.SetPosition({ 0.0f, -450.0f, 0.0f });
+    ReturnText.SetColor(g_vec4White);
+    ReturnText.SetPivot(0.5f, 0.5f);
     // ▼生存ボーナスUI
     Bonus.SetPosition({ 0.0f, -250.0f, 0.0f });
     Bonus.SetColor(g_vec4White);
@@ -73,6 +74,14 @@ bool result::Start()
 }
 void result::Update()
 {
+    // ▼Bボタンでタイトルへ戻る
+    if (g_pad[0]->IsTrigger(enButtonB))
+    {
+        NewGO<Title>(0);
+        DeleteGO(this);
+        return;
+    }
+
     // ▼単純スコア集計
     if (!isScoreCountEnd)
     {
@@ -158,8 +167,11 @@ void result::Render(RenderContext& rc)
 {
     wchar_t text[128] = L"\0";
 
-    // ▼生存時間（カウントアップなし）
-    swprintf_s(text, L"TIME : %.1f", gameTime);
+    // Survival time (minutes and seconds)
+    const int totalSeconds = static_cast<int>(gameTime);
+    const int minutes = totalSeconds / 60;
+    const int seconds = totalSeconds % 60;
+    swprintf_s(text, L"TIME : %02d:%02d", minutes, seconds);
     Timer.SetText(text);
     Timer.Draw(rc);
 
@@ -206,4 +218,6 @@ void result::Render(RenderContext& rc)
         FinalScore.SetText(text);
         FinalScore.Draw(rc);
     }
+    // ▼タイトル復帰案内
+    ReturnText.Draw(rc);
 }
