@@ -17,3 +17,7 @@
 # Generated K2Engine libraries
 **/exlib/x64/*/k2Engine.lib
 **/exlib/x64/*/k2EngineLow.lib
+
+# Visual Studio build logs
+*.Build.CppClean.log
+*.vcxproj.FileListAbsolute.txt
