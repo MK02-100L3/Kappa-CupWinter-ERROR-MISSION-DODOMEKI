@@ -21,3 +21,10 @@
 # Visual Studio build logs
 *.Build.CppClean.log
 *.vcxproj.FileListAbsolute.txt
+
+# Additional build outputs
+**/x64/*/*.log
+**/x64/*/*.exe.recipe
+**/x64/*/*.obj.enc
+/EMD/Game/x64/Debug/Game.exe
+/EMD/Game/x64/Release/Game.exe
