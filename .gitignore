@@ -11,3 +11,9 @@
 
 # Debug symbols
 *.pdb
+# Visual Studio dependency files
+*.obj.dt.*
+
+# Generated K2Engine libraries
+**/exlib/x64/*/k2Engine.lib
+**/exlib/x64/*/k2EngineLow.lib
